@@ -1,6 +1,7 @@
 #ifndef ACQUISITION_HPP
 #define ACQUISITION_HPP
 #include <SFML/Graphics.hpp>
+
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -66,13 +67,12 @@ class HopfieldPattern
   {
     return data_[index];
   }
+  // Inverte una percentuale casuale di pixel 
+  HopfieldPattern corruptNoise(float noiseRate) const;
 
-  // -- METODI DI CORRUZIONE (RECALL) --
-  // corruzione tramite rumore casuale
-HopfieldPattern corruption_noise(sf::Image&);
+  // Inverte una porzione sistematica finale dell'immagine (default 0.5f = 50%, cioè la metà)
+  HopfieldPattern corruptSystematic(float cutRatio = 0.5f) const;
 
-  // corruzione tramite taglio sistematico
-HopfieldPattern corruption_systematic(sf::Image&);
 };
 
 } // namespace Hopfield

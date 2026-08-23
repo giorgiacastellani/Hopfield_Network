@@ -1,4 +1,5 @@
 #include "acquisition.hpp"
+#include <cstdlib> // Serve per std::rand()
 
 namespace Hopfield {
 
@@ -55,8 +56,8 @@ HopfieldPattern HopfieldPattern::interpolate(const sf::Image& originalImage,
 
   // Fattori di scala (rapporto tra dimensioni vecchie e nuove) tipo float per
   // avere maggiore precisione
-  float scale_x = static_cast<float>((og_width) / (targetWidth));
-  float scale_y = static_cast<float>((og_height) / (targetHeight));
+  float scale_x = static_cast<float>(og_width) / static_cast<float>(targetWidth);
+float scale_y = static_cast<float>(og_height) / static_cast<float>(targetHeight);
 
   // Crea una tela grafica temporanea SFML ridimensionata
   sf::Image resized_image;
@@ -192,8 +193,88 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
   // salvataggio dell'immagine su percorso specifico
   return image.saveToFile(filepath.string());
 }
+// -- METODI DI CORRUZIONE (RECALL) --
+// corruzione tramite rumore casuale
 
-HopfieldPattern corruption_noise(sf::Image&) {}
+HopfieldPattern HopfieldPattern::corruptNoise(float noiseRate)
+    const // parametro che rappresenta la porzione di //pixel da invertire
+{
+  // Creiamo una copia del pattern corrente
+  HopfieldPattern corrupted = *this;
 
-HopfieldPattern corruption_systematic(sf::Image&){}
+  // Se il vettore dei dati è vuoto, restituisce la copia intatta
+
+  // Calcoliamo quanti pixel invertire
+  // 2. Controlli di sicurezza separati ed espliciti
+  if (data_.empty()) {
+    return corrupted;
+  }
+
+  if (noiseRate <= 0.0f) {
+    return corrupted;
+  }
+
+  if (noiseRate > 1.0f) {
+    noiseRate = 1.0f; // Fissiamo il limite massimo al 100%
+  }
+
+  // calcolo del numero di pixel da invertire
+  std::size_t total_pixels = corrupted.getSize();
+  // float pixel_da_invertire_decimale = total_pixels * noiseRate;
+  // std::size_t num_flips =
+  // static_cast<std::size_t>(pixel_da_invertire_decimale);  //numero di pixel
+  // da invertire
+  std::size_t num_flips = static_cast<std::size_t>(
+      static_cast<float>(total_pixels)
+      * noiseRate); // calcolo il numero di pixel da //invertire e faccio una
+                    // conversione esplicita perchè nel processo ho usato anche
+                    // dei float ma voglio che siano di //tipo size_t
+
+  // 3. Generiamo indici casuali dei pixel da invertire e li invertiamo,
+  // moltiplicando per -1
+  for (std::size_t i = 0; i < num_flips; ++i) {
+    // Genera un numero casuale e lo limita agli indici dell'immagine
+    std::size_t pixel_index =
+        static_cast<std::size_t>(std::rand()) % total_pixels;
+    corrupted[pixel_index] *= -1;
+  }
+
+  return corrupted;
+}
+// std::rand() % total_pixels: genera un numero casuale e lo limita tra 0 e
+// il n di pixel meno 1.Il valore
+// ottenuto viene salvato nella variabile temporanea pixel_index (es.
+// pixel_index //= 412).corrupted[pixel_index] *= -1: prende il pixel alla
+// posizione 412 della copia e ne inverte il valore ($+1 // \to -1$).
+
+// corruzione tramite taglio sistematico
+HopfieldPattern HopfieldPattern::corruptSystematic(float cutRatio) const
+{
+  // 1. Creiamo la copia del pattern originale
+  HopfieldPattern corrupted = *this;
+
+  // 2. Controlli di sicurezza: se il vettore è vuoto o cutRatio è <= 0, non
+  // facciamo nulla
+  if (data_.empty() || cutRatio <= 0.0f) {
+    return corrupted;
+  }
+
+  // Se cutRatio supera 1.0 (100%), lo blocchiamo a 1.0
+  if (cutRatio > 1.0f) {
+    cutRatio = 1.0f;
+  }
+
+  // 3. Calcolo di quanti pixel tagliare e da dove iniziare
+  std::size_t total_pixels = corrupted.getSize();
+  std::size_t pixels_to_cut =
+      static_cast<std::size_t>(static_cast<float>(total_pixels) * cutRatio);
+  std::size_t start_index = total_pixels - pixels_to_cut;
+
+  // 4. Inversione sistematica di tutti i pixel da start_index fino alla fine
+  for (std::size_t i = start_index; i < total_pixels; ++i) {
+    corrupted[i] *= -1;
+  }
+
+  return corrupted;
+}
 } // namespace Hopfield

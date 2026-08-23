@@ -357,13 +357,16 @@ TEST_CASE(
 
     // Wrong pattern size (N=4 )
     HopfieldPattern p_wrong_size(4, 1, {1, -1, 1, -1});
-    trainer.addPattern(p_wrong_size);
+    CHECK_THROWS(trainer.addPattern(
+        p_wrong_size)); // CAPIRE SE USARE QUESTO O CHECK THROWS WITH, CON ANCHE
+                        // IL MESSAGGIO ANNESSO
     CHECK(trainer.getPatternCount() == 1); // Count should not increase
 
     // 3. Invalid pattern values
     HopfieldPattern p_invalid_val(3, 1, {1, 0, -1});
-    trainer.addPattern(p_invalid_val);
-    CHECK(trainer.getPatternCount() == 1); // Count should not increase
+CHECK_THROWS(trainer.addPattern(p_invalid_val));
+CHECK(trainer.getPatternCount() == 1);
+    // Count should not increase
   }
   SUBCASE("Exception on Training Empty Dataset")
   {
@@ -413,8 +416,53 @@ TEST_CASE(
               0.001)); // chiesto a gemini la sintassi, verifica che il avlore
                        // sia quello con una tolleranza di epsilon
   }
-  // MI MANCANO ANCORA DUE TEST, LI FINISCO DOPO
 }
+TEST_CASE("NetworkTrainer - Weight File Persistence")
+{
+  SUBCASE("Saving and Reading Output File")
+  {
+    NetworkTrainer trainer(
+        2); // Si crea una rete di dimensione $N = 2$, si inserisce un pattern
+            // semplice e si calcola la matrice $W$
+    NetworkTrainer trainer1(2);
+    NetworkTrainer trainer2(2);
+    HopfieldPattern p1(2, 1, {1, -1});
+    trainer.addPattern(p1);
+
+    auto W                              = trainer.train();
+    std::filesystem::path test_filepath = "test_weights_output.txt";
+
+    // 1. Verify saving returns true
+    CHECK(trainer.saveWeightsToFile(test_filepath, W) == true);
+
+    // 2. Verify file exists on disk
+    CHECK(std::filesystem::exists(test_filepath) == true);
+
+    // Verifica il file si apra se no blocca tutto, grazie a require, metodo
+    // diverso da check
+    std::ifstream file(test_filepath);
+    REQUIRE(file.is_open());
+
+    std::size_t read_N;
+    file >> read_N;
+    CHECK(read_N == 2); // la prima linea deve avere N=2
+
+    // Read saved values in 2x2 matrix
+    double w00, w01, w10, w11;
+    file >> w00 >> w01 >> w10 >> w11;
+
+    CHECK(w00 == 0.0);
+    CHECK(w01 == W[0][1]);
+    CHECK(w10 == W[1][0]);
+    CHECK(w11 == 0.0);
+
+    file.close();
+
+    // elimina il file creato
+    std::filesystem::remove(test_filepath);
+  }
+}
+// MI MANCANO ANCORA DUE TEST, LI FINISCO DOPO
 
 TEST_CASE("Metodo printWeights")
 {
@@ -431,7 +479,7 @@ TEST_CASE("Metodo printWeights")
 
   SUBCASE("Test Matrice Malformata")
   {
-    //Creo una matrice 1 x 3 anziché quella 4 x 4 che il metodo richiederebbe
+    // Creo una matrice 1 x 3 anziché quella 4 x 4 che il metodo richiederebbe
     Hopfield::NetworkTrainer trainer(4);
     std::vector<std::vector<double>> malformed_matrix = {{1.0, 2.0, 3.0}};
 
@@ -450,4 +498,112 @@ TEST_CASE("Metodo printWeights")
 
     CHECK(W.size() == 4);
   }
+}
+// test distorsione pattern
+TEST_CASE("Test Corruzione Pattern - Casi Limite (Edge Cases)")
+{
+  // Pattern di prova: 4 pixel (2x2) tutti a +1
+  std::vector<int> data = {1, 1, 1, 1};
+  Hopfield::HopfieldPattern original(2, 2, data);
+
+  // Rumore nullo o negativo (0%) non modifica l'immagine"
+  SUBCASE("Zero or negative noise rate does not modify pattern")
+  {
+    Hopfield::HopfieldPattern corrupted = original.corruptNoise(0.0f);
+    CHECK(corrupted.getSize() == 4);
+    for (std::size_t i = 0; i < corrupted.getSize(); ++i) {
+      CHECK(corrupted[i] == original[i]);
+    }
+  }
+
+  // Taglio nullo o negativo (0%) non modifica l'immagine"
+  SUBCASE("Zero or negative cut ratio does not modify pattern")
+  {
+    Hopfield::HopfieldPattern corrupted = original.corruptSystematic(0.0f);
+    CHECK(corrupted.getSize() == 4);
+    for (std::size_t i = 0; i < corrupted.getSize(); ++i) {
+      CHECK(corrupted[i] == original[i]);
+    }
+  }
+
+  // Gestione pattern vuoto"
+  SUBCASE("Empty pattern handling")
+  {
+    Hopfield::HopfieldPattern empty_pattern;
+    Hopfield::HopfieldPattern corrupted_noise =
+        empty_pattern.corruptNoise(0.5f);
+    Hopfield::HopfieldPattern corrupted_cut =
+        empty_pattern.corruptSystematic(0.5f);
+
+    CHECK(corrupted_noise.getSize() == 0);
+    CHECK(corrupted_cut.getSize() == 0);
+  }
+}
+TEST_CASE("Test corruptSystematic - Taglio Deterministico")
+{
+  // Vettore di 10 pixel tutti a +1
+  std::vector<int> data = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+  Hopfield::HopfieldPattern original(10, 1, data);
+
+  // Applichiamo un taglio del 50% (5 pixel intatti, 5 pixel invertiti)
+  Hopfield::HopfieldPattern corrupted = original.corruptSystematic(0.5f);
+
+  // Verifichiamo i primi 5
+  for (std::size_t i = 0; i < 5; ++i) {
+    CHECK(corrupted[i] == 1);
+  }
+
+  // Verifichiamo gli ultimi 5, devono essere -1
+  for (std::size_t i = 5; i < 10; ++i) {
+    CHECK(corrupted[i] == -1);
+  }
+}
+//TEST_CASE("Test corruptNoise - Random Noise")
+//{
+//  std::vector<int> data = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+//  Hopfield::HopfieldPattern original(10, 1, data);
+//
+//  // Applichiamo il 30% di rumore
+//  auto corrupted = original.corruptNoise(0.3f);
+//
+//  // Le dimensioni devono essere preservate
+//  CHECK(corrupted.getWidth() == original.getWidth());
+//  CHECK(corrupted.getHeight() == original.getHeight());
+//  CHECK(corrupted.getSize() == original.getSize());
+//
+//  // Contiamo quanti pixel sono stati effettivamente invertiti
+//  int inverted_count = 0; // inizializiamo un contatore a 0 e aumenta di 1
+//                          // ogni volta che c'è un pixel invertito
+//  for (std::size_t i = 0; i < original.getSize(); ++i) {
+//    if (corrupted[i] != original[i]) {
+//      inverted_count++;
+//    }
+//  }
+//
+//  // Il numero di pixel invertiti deve essere maggiore di 0 e al massimo 3
+//  CHECK(inverted_count > 0);
+//  CHECK(inverted_count <= 3);
+//}
+TEST_CASE("Test corruptNoise - Random Noise")
+{
+  std::vector<int> data(100, 1); // 100 pixel invece di 10
+  Hopfield::HopfieldPattern original(100, 1, data);
+
+  auto corrupted = original.corruptNoise(0.3f);
+
+  CHECK(corrupted.getWidth() == original.getWidth());
+  CHECK(corrupted.getHeight() == original.getHeight());
+  CHECK(corrupted.getSize() == original.getSize());
+
+  int inverted_count = 0;
+  for (std::size_t i = 0; i < original.getSize(); ++i) {
+    if (corrupted[i] != original[i]) {
+      inverted_count++;
+    }
+  }
+
+  // Con 100 pixel e 30% di rumore ci aspettiamo circa 30 pixel invertiti
+  // Usiamo un intervallo di sicurezza (es. tra 10 e 50) per evitare qualsiasi errore casuale
+  CHECK(inverted_count >= 10);
+  CHECK(inverted_count <= 50);
 }
