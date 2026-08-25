@@ -52,6 +52,8 @@ class NetworkTrainer
 
   bool saveWeightsToFile(const std::filesystem::path& filepath,
                          const std::vector<std::vector<double>>& weights) const;
+  std::vector<std::vector<double>>
+  loadWeightsFromFile(const std::filesystem::path& filepath) const;
 };
 
 } // namespace Hopfield

@@ -11,7 +11,9 @@ weights.txt
 !data/images/corrupted/.gitkeep
 !data/images/processed/.gitkeep
 !data/images/reconstructed/.gitkeep
+!data/text/.gitkeep
 
 # Traccia interamente la cartella delle immagini originali (raw)
 !data/images/raw/
 !data/images/raw/*
+ 

@@ -124,8 +124,36 @@ bool NetworkTrainer::saveWeightsToFile(
     }
     file << "\n"; // Vada a capo a fine riga
   }
+  
 
   return true;
+}
+std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
+    const std::filesystem::path& filepath) const
+{
+  std::ifstream file(filepath);
+  if (!file.is_open()) {
+    throw std::runtime_error("Errore: impossibile aprire il file dei pesi!");
+  }
+
+  std::size_t N = 0;
+  file >> N;
+
+  // Controllo di sicurezza: verifica che N nel file coincida con la dimensione del pattern
+  if (N != pattern_size_) {
+    throw std::runtime_error("Errore: la dimensione N nel file non coincide con la rete!");
+  }
+
+  // Alloca lo spazio NxN senza perdere tempo a riempirlo prima di zeri
+  std::vector<std::vector<double>> weights(N, std::vector<double>(N));
+
+  for (std::size_t i = 0; i < N; ++i) {
+    for (std::size_t j = 0; j < N; ++j) {
+      file >> weights[i][j];
+    }
+  }
+
+  return weights;
 }
 
 } // namespace Hopfield
