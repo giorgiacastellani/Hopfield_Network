@@ -26,8 +26,8 @@
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/ContinuousCoverage.dir
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/ContinuousMemCheck.dir
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/ContinuousSubmit.dir
-/home/ubuntu/Hopfield_Network/build/CMakeFiles/progetto.dir
-/home/ubuntu/Hopfield_Network/build/CMakeFiles/progetto.t.dir
+/home/ubuntu/Hopfield_Network/build/CMakeFiles/HopfieldNetwork.dir
+/home/ubuntu/Hopfield_Network/build/CMakeFiles/HopfieldNetwork.t.dir
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/test.dir
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/edit_cache.dir
 /home/ubuntu/Hopfield_Network/build/CMakeFiles/rebuild_cache.dir

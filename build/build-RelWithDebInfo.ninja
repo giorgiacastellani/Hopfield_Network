@@ -44,6 +44,10 @@ build ExperimentalTest: phony ExperimentalTest$:RelWithDebInfo
 
 build ExperimentalUpdate: phony ExperimentalUpdate$:RelWithDebInfo
 
+build HopfieldNetwork: phony RelWithDebInfo/HopfieldNetwork
+
+build HopfieldNetwork.t: phony RelWithDebInfo/HopfieldNetwork.t
+
 build Nightly: phony Nightly$:RelWithDebInfo
 
 build NightlyBuild: phony NightlyBuild$:RelWithDebInfo
@@ -63,10 +67,6 @@ build NightlySubmit: phony NightlySubmit$:RelWithDebInfo
 build NightlyTest: phony NightlyTest$:RelWithDebInfo
 
 build NightlyUpdate: phony NightlyUpdate$:RelWithDebInfo
-
-build progetto: phony RelWithDebInfo/progetto
-
-build progetto.t: phony RelWithDebInfo/progetto.t
 
 
 #############################################

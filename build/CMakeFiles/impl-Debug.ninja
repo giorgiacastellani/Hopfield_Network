@@ -203,114 +203,114 @@ build ContinuousMemCheck$:Debug: phony CMakeFiles/ContinuousMemCheck-Debug
 build ContinuousSubmit$:Debug: phony CMakeFiles/ContinuousSubmit-Debug
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto
+# Object build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Order-only phony target for progetto
+# Order-only phony target for HopfieldNetwork
 
-build cmake_object_order_depends_target_progetto_DEBUG: phony || CMakeFiles/progetto.dir
+build cmake_object_order_depends_target_HopfieldNetwork_DEBUG: phony || CMakeFiles/HopfieldNetwork.dir
 
-build CMakeFiles/progetto.dir/Debug/main.cpp.o: CXX_COMPILER__progetto_unscanned_Debug /home/ubuntu/Hopfield_Network/main.cpp || cmake_object_order_depends_target_progetto_DEBUG
+build CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Debug /home/ubuntu/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.dir/Debug/main.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Debug/src
 
-build CMakeFiles/progetto.dir/Debug/acquisition.cpp.o: CXX_COMPILER__progetto_unscanned_Debug /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto_DEBUG
+build CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Debug /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.dir/Debug/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Debug/src
 
-build CMakeFiles/progetto.dir/Debug/training.cpp.o: CXX_COMPILER__progetto_unscanned_Debug /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto_DEBUG
+build CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Debug /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.dir/Debug/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Debug/src
 
-build CMakeFiles/progetto.dir/Debug/recall.cpp.o: CXX_COMPILER__progetto_unscanned_Debug /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto_DEBUG
+build CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Debug /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.dir/Debug/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Debug/src
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto
+# Link build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Link the executable Debug/progetto
+# Link the executable Debug/HopfieldNetwork
 
-build Debug/progetto: CXX_EXECUTABLE_LINKER__progetto_Debug CMakeFiles/progetto.dir/Debug/main.cpp.o CMakeFiles/progetto.dir/Debug/acquisition.cpp.o CMakeFiles/progetto.dir/Debug/training.cpp.o CMakeFiles/progetto.dir/Debug/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build Debug/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Debug CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined
   LINK_FLAGS = -fsanitize=address,undefined
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Debug
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = Debug/progetto
-  TARGET_PDB = progetto.dbg
+  TARGET_FILE = Debug/HopfieldNetwork
+  TARGET_PDB = HopfieldNetwork.dbg
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto.t
+# Object build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Order-only phony target for progetto.t
+# Order-only phony target for HopfieldNetwork.t
 
-build cmake_object_order_depends_target_progetto.t_DEBUG: phony || CMakeFiles/progetto.t.dir
+build cmake_object_order_depends_target_HopfieldNetwork.t_DEBUG: phony || CMakeFiles/HopfieldNetwork.t.dir
 
-build CMakeFiles/progetto.t.dir/Debug/acquisition.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto.t_DEBUG
+build CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Debug/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug/src
 
-build CMakeFiles/progetto.t.dir/Debug/training.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto.t_DEBUG
+build CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Debug/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug/src
 
-build CMakeFiles/progetto.t.dir/Debug/recall.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto.t_DEBUG
+build CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Debug/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug/src
 
-build CMakeFiles/progetto.t.dir/Debug/test.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/test.cpp || cmake_object_order_depends_target_progetto.t_DEBUG
+build CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Debug /home/ubuntu/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_DEBUG
   DEFINES = -DCMAKE_INTDIR=\"Debug\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Debug/test.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Debug
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug/tests
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto.t
+# Link build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Link the executable Debug/progetto.t
+# Link the executable Debug/HopfieldNetwork.t
 
-build Debug/progetto.t: CXX_EXECUTABLE_LINKER__progetto.2et_Debug CMakeFiles/progetto.t.dir/Debug/acquisition.cpp.o CMakeFiles/progetto.t.dir/Debug/training.cpp.o CMakeFiles/progetto.t.dir/Debug/recall.cpp.o CMakeFiles/progetto.t.dir/Debug/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build Debug/HopfieldNetwork.t: CXX_EXECUTABLE_LINKER__HopfieldNetwork.2et_Debug CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined
   LINK_FLAGS = -fsanitize=address,undefined
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Debug
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Debug
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = Debug/progetto.t
-  TARGET_PDB = progetto.t.dbg
+  TARGET_FILE = Debug/HopfieldNetwork.t
+  TARGET_PDB = HopfieldNetwork.t.dbg
 
 
 #############################################
@@ -536,15 +536,15 @@ build CMakeFiles/ContinuousSubmit-Debug | ${cmake_ninja_workdir}CMakeFiles/Conti
   COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Debug -D ContinuousSubmit
   pool = console
 
-build progetto.t$:Debug: phony Debug/progetto.t
+build HopfieldNetwork.t$:Debug: phony Debug/HopfieldNetwork.t
 
-build progetto$:Debug: phony Debug/progetto
+build HopfieldNetwork$:Debug: phony Debug/HopfieldNetwork
 
 
 #############################################
 # Folder: /home/ubuntu/Hopfield_Network/build
 
-build all$:Debug: phony Debug/progetto Debug/progetto.t
+build all$:Debug: phony Debug/HopfieldNetwork Debug/HopfieldNetwork.t
 
 
 #############################################

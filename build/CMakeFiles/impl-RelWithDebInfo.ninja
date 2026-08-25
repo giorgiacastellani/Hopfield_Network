@@ -203,112 +203,112 @@ build ContinuousMemCheck$:RelWithDebInfo: phony CMakeFiles/ContinuousMemCheck-Re
 build ContinuousSubmit$:RelWithDebInfo: phony CMakeFiles/ContinuousSubmit-RelWithDebInfo
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto
+# Object build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Order-only phony target for progetto
+# Order-only phony target for HopfieldNetwork
 
-build cmake_object_order_depends_target_progetto_RELWITHDEBINFO: phony || CMakeFiles/progetto.dir
+build cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO: phony || CMakeFiles/HopfieldNetwork.dir
 
-build CMakeFiles/progetto.dir/RelWithDebInfo/main.cpp.o: CXX_COMPILER__progetto_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/main.cpp || cmake_object_order_depends_target_progetto_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.dir/RelWithDebInfo/main.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.dir/RelWithDebInfo/acquisition.cpp.o: CXX_COMPILER__progetto_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.dir/RelWithDebInfo/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.dir/RelWithDebInfo/training.cpp.o: CXX_COMPILER__progetto_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.dir/RelWithDebInfo/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.dir/RelWithDebInfo/recall.cpp.o: CXX_COMPILER__progetto_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.dir/RelWithDebInfo/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto
+# Link build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Link the executable RelWithDebInfo/progetto
+# Link the executable RelWithDebInfo/HopfieldNetwork
 
-build RelWithDebInfo/progetto: CXX_EXECUTABLE_LINKER__progetto_RelWithDebInfo CMakeFiles/progetto.dir/RelWithDebInfo/main.cpp.o CMakeFiles/progetto.dir/RelWithDebInfo/acquisition.cpp.o CMakeFiles/progetto.dir/RelWithDebInfo/training.cpp.o CMakeFiles/progetto.dir/RelWithDebInfo/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build RelWithDebInfo/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_RelWithDebInfo CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = RelWithDebInfo/progetto
-  TARGET_PDB = progetto.dbg
+  TARGET_FILE = RelWithDebInfo/HopfieldNetwork
+  TARGET_PDB = HopfieldNetwork.dbg
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto.t
+# Object build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Order-only phony target for progetto.t
+# Order-only phony target for HopfieldNetwork.t
 
-build cmake_object_order_depends_target_progetto.t_RELWITHDEBINFO: phony || CMakeFiles/progetto.t.dir
+build cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO: phony || CMakeFiles/HopfieldNetwork.t.dir
 
-build CMakeFiles/progetto.t.dir/RelWithDebInfo/acquisition.cpp.o: CXX_COMPILER__progetto.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/RelWithDebInfo/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.t.dir/RelWithDebInfo/training.cpp.o: CXX_COMPILER__progetto.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/RelWithDebInfo/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.t.dir/RelWithDebInfo/recall.cpp.o: CXX_COMPILER__progetto.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/RelWithDebInfo/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
 
-build CMakeFiles/progetto.t.dir/RelWithDebInfo/test.cpp.o: CXX_COMPILER__progetto.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/test.cpp || cmake_object_order_depends_target_progetto.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/RelWithDebInfo/test.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto.t
+# Link build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Link the executable RelWithDebInfo/progetto.t
+# Link the executable RelWithDebInfo/HopfieldNetwork.t
 
-build RelWithDebInfo/progetto.t: CXX_EXECUTABLE_LINKER__progetto.2et_RelWithDebInfo CMakeFiles/progetto.t.dir/RelWithDebInfo/acquisition.cpp.o CMakeFiles/progetto.t.dir/RelWithDebInfo/training.cpp.o CMakeFiles/progetto.t.dir/RelWithDebInfo/recall.cpp.o CMakeFiles/progetto.t.dir/RelWithDebInfo/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build RelWithDebInfo/HopfieldNetwork.t: CXX_EXECUTABLE_LINKER__HopfieldNetwork.2et_RelWithDebInfo CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/RelWithDebInfo
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = RelWithDebInfo/progetto.t
-  TARGET_PDB = progetto.t.dbg
+  TARGET_FILE = RelWithDebInfo/HopfieldNetwork.t
+  TARGET_PDB = HopfieldNetwork.t.dbg
 
 
 #############################################
@@ -534,15 +534,15 @@ build CMakeFiles/ContinuousSubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFi
   COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousSubmit
   pool = console
 
-build progetto.t$:RelWithDebInfo: phony RelWithDebInfo/progetto.t
+build HopfieldNetwork.t$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork.t
 
-build progetto$:RelWithDebInfo: phony RelWithDebInfo/progetto
+build HopfieldNetwork$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork
 
 
 #############################################
 # Folder: /home/ubuntu/Hopfield_Network/build
 
-build all$:RelWithDebInfo: phony RelWithDebInfo/progetto RelWithDebInfo/progetto.t
+build all$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork RelWithDebInfo/HopfieldNetwork.t
 
 
 #############################################

@@ -120,19 +120,19 @@ build CMakeFiles/cmake_byproducts_for_clean_target: phony Experimental$:Debug CM
 #############################################
 # Clean byproducts.
 
-build CMakeFiles/cmake_byproducts_for_clean_target$:Debug: phony Debug/progetto Debug/progetto.t
+build CMakeFiles/cmake_byproducts_for_clean_target$:Debug: phony Debug/HopfieldNetwork Debug/HopfieldNetwork.t
 
 
 #############################################
 # Clean byproducts.
 
-build CMakeFiles/cmake_byproducts_for_clean_target$:Release: phony Release/progetto Release/progetto.t
+build CMakeFiles/cmake_byproducts_for_clean_target$:Release: phony Release/HopfieldNetwork Release/HopfieldNetwork.t
 
 
 #############################################
 # Clean byproducts.
 
-build CMakeFiles/cmake_byproducts_for_clean_target$:RelWithDebInfo: phony RelWithDebInfo/progetto RelWithDebInfo/progetto.t
+build CMakeFiles/cmake_byproducts_for_clean_target$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork RelWithDebInfo/HopfieldNetwork.t
 
 
 #############################################

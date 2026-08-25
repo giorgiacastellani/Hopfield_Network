@@ -203,112 +203,112 @@ build ContinuousMemCheck$:Release: phony CMakeFiles/ContinuousMemCheck-Release
 build ContinuousSubmit$:Release: phony CMakeFiles/ContinuousSubmit-Release
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto
+# Object build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Order-only phony target for progetto
+# Order-only phony target for HopfieldNetwork
 
-build cmake_object_order_depends_target_progetto_RELEASE: phony || CMakeFiles/progetto.dir
+build cmake_object_order_depends_target_HopfieldNetwork_RELEASE: phony || CMakeFiles/HopfieldNetwork.dir
 
-build CMakeFiles/progetto.dir/Release/main.cpp.o: CXX_COMPILER__progetto_unscanned_Release /home/ubuntu/Hopfield_Network/main.cpp || cmake_object_order_depends_target_progetto_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.dir/Release/main.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
 
-build CMakeFiles/progetto.dir/Release/acquisition.cpp.o: CXX_COMPILER__progetto_unscanned_Release /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.dir/Release/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
 
-build CMakeFiles/progetto.dir/Release/training.cpp.o: CXX_COMPILER__progetto_unscanned_Release /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.dir/Release/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
 
-build CMakeFiles/progetto.dir/Release/recall.cpp.o: CXX_COMPILER__progetto_unscanned_Release /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.dir/Release/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto
+# Link build statements for EXECUTABLE target HopfieldNetwork
 
 
 #############################################
-# Link the executable Release/progetto
+# Link the executable Release/HopfieldNetwork
 
-build Release/progetto: CXX_EXECUTABLE_LINKER__progetto_Release CMakeFiles/progetto.dir/Release/main.cpp.o CMakeFiles/progetto.dir/Release/acquisition.cpp.o CMakeFiles/progetto.dir/Release/training.cpp.o CMakeFiles/progetto.dir/Release/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build Release/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Release CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = Release/progetto
-  TARGET_PDB = progetto.dbg
+  TARGET_FILE = Release/HopfieldNetwork
+  TARGET_PDB = HopfieldNetwork.dbg
 
 # =============================================================================
-# Object build statements for EXECUTABLE target progetto.t
+# Object build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Order-only phony target for progetto.t
+# Order-only phony target for HopfieldNetwork.t
 
-build cmake_object_order_depends_target_progetto.t_RELEASE: phony || CMakeFiles/progetto.t.dir
+build cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE: phony || CMakeFiles/HopfieldNetwork.t.dir
 
-build CMakeFiles/progetto.t.dir/Release/acquisition.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Release /home/ubuntu/Hopfield_Network/acquisition.cpp || cmake_object_order_depends_target_progetto.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Release/acquisition.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
 
-build CMakeFiles/progetto.t.dir/Release/training.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Release /home/ubuntu/Hopfield_Network/training.cpp || cmake_object_order_depends_target_progetto.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Release/training.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
 
-build CMakeFiles/progetto.t.dir/Release/recall.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Release /home/ubuntu/Hopfield_Network/recall.cpp || cmake_object_order_depends_target_progetto.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Release/recall.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
 
-build CMakeFiles/progetto.t.dir/Release/test.cpp.o: CXX_COMPILER__progetto.2et_unscanned_Release /home/ubuntu/Hopfield_Network/test.cpp || cmake_object_order_depends_target_progetto.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
-  DEP_FILE = CMakeFiles/progetto.t.dir/Release/test.cpp.o.d
+  DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Release
-  OBJECT_FILE_DIR = CMakeFiles/progetto.t.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
+  OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/tests
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target progetto.t
+# Link build statements for EXECUTABLE target HopfieldNetwork.t
 
 
 #############################################
-# Link the executable Release/progetto.t
+# Link the executable Release/HopfieldNetwork.t
 
-build Release/progetto.t: CXX_EXECUTABLE_LINKER__progetto.2et_Release CMakeFiles/progetto.t.dir/Release/acquisition.cpp.o CMakeFiles/progetto.t.dir/Release/training.cpp.o CMakeFiles/progetto.t.dir/Release/recall.cpp.o CMakeFiles/progetto.t.dir/Release/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
+build Release/HopfieldNetwork.t: CXX_EXECUTABLE_LINKER__HopfieldNetwork.2et_Release CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-  OBJECT_DIR = CMakeFiles/progetto.t.dir/Release
+  OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = Release/progetto.t
-  TARGET_PDB = progetto.t.dbg
+  TARGET_FILE = Release/HopfieldNetwork.t
+  TARGET_PDB = HopfieldNetwork.t.dbg
 
 
 #############################################
@@ -534,15 +534,15 @@ build CMakeFiles/ContinuousSubmit-Release | ${cmake_ninja_workdir}CMakeFiles/Con
   COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousSubmit
   pool = console
 
-build progetto.t$:Release: phony Release/progetto.t
+build HopfieldNetwork.t$:Release: phony Release/HopfieldNetwork.t
 
-build progetto$:Release: phony Release/progetto
+build HopfieldNetwork$:Release: phony Release/HopfieldNetwork
 
 
 #############################################
 # Folder: /home/ubuntu/Hopfield_Network/build
 
-build all$:Release: phony Release/progetto Release/progetto.t
+build all$:Release: phony Release/HopfieldNetwork Release/HopfieldNetwork.t
 
 
 #############################################

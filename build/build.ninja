@@ -45,6 +45,10 @@ build ExperimentalTest: phony ExperimentalTest$:Debug
 
 build ExperimentalUpdate: phony ExperimentalUpdate$:Debug
 
+build HopfieldNetwork: phony Debug/HopfieldNetwork
+
+build HopfieldNetwork.t: phony Debug/HopfieldNetwork.t
+
 build Nightly: phony Nightly$:Debug
 
 build NightlyBuild: phony NightlyBuild$:Debug
@@ -64,10 +68,6 @@ build NightlySubmit: phony NightlySubmit$:Debug
 build NightlyTest: phony NightlyTest$:Debug
 
 build NightlyUpdate: phony NightlyUpdate$:Debug
-
-build progetto: phony Debug/progetto
-
-build progetto.t: phony Debug/progetto.t
 
 
 #############################################
