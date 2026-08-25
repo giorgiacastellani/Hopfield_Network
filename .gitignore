@@ -1,2 +1,17 @@
+# Ignora tutti i file contenuti nelle cartelle di output
+data/images/corrupted/*
+data/images/processed/*
+data/images/reconstructed/*
+data/weights.txt
+
 weights.txt
-*.png
+*.txt
+
+# Mantieni i file .gitkeep per conservare le directory vuote
+!data/images/corrupted/.gitkeep
+!data/images/processed/.gitkeep
+!data/images/reconstructed/.gitkeep
+
+# Traccia interamente la cartella delle immagini originali (raw)
+!data/images/raw/
+!data/images/raw/*
