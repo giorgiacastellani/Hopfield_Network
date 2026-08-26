@@ -1,146 +1,146 @@
 [
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o -c /home/ubuntu/Hopfield_Network/src/main.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/main.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o -c /home/giorgia/Hopfield_Network/src/main.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/main.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Debug/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o -c /home/ubuntu/Hopfield_Network/src/main.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/main.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o -c /home/giorgia/Hopfield_Network/src/main.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/main.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o -c /home/ubuntu/Hopfield_Network/src/main.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/main.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o -c /home/giorgia/Hopfield_Network/src/main.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/main.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Debug/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o -c /home/ubuntu/Hopfield_Network/tests/test.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/tests/test.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o -c /home/giorgia/Hopfield_Network/tests/test.cpp",
+  "file": "/home/giorgia/Hopfield_Network/tests/test.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o -c /home/ubuntu/Hopfield_Network/tests/test.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/tests/test.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o -c /home/giorgia/Hopfield_Network/tests/test.cpp",
+  "file": "/home/giorgia/Hopfield_Network/tests/test.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o -c /home/ubuntu/Hopfield_Network/src/acquisition.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/acquisition.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o -c /home/giorgia/Hopfield_Network/src/acquisition.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/acquisition.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o -c /home/ubuntu/Hopfield_Network/src/training.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/training.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o -c /home/giorgia/Hopfield_Network/src/training.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/training.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o -c /home/ubuntu/Hopfield_Network/src/recall.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/src/recall.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o -c /home/giorgia/Hopfield_Network/src/recall.cpp",
+  "file": "/home/giorgia/Hopfield_Network/src/recall.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o"
 },
 {
-  "directory": "/home/ubuntu/Hopfield_Network/build",
-  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o -c /home/ubuntu/Hopfield_Network/tests/test.cpp",
-  "file": "/home/ubuntu/Hopfield_Network/tests/test.cpp",
+  "directory": "/home/giorgia/Hopfield_Network/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -o CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o -c /home/giorgia/Hopfield_Network/tests/test.cpp",
+  "file": "/home/giorgia/Hopfield_Network/tests/test.cpp",
   "output": "CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o"
 }
 ]

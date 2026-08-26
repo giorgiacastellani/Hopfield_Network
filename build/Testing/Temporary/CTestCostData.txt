@@ -1,3 +1,0 @@
-progetto.t 8 0
-HopfieldNetwork.t 1 0.256143
----

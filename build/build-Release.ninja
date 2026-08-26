@@ -70,7 +70,7 @@ build NightlyUpdate: phony NightlyUpdate$:Release
 
 
 #############################################
-# Folder: /home/ubuntu/Hopfield_Network/build
+# Folder: /home/giorgia/Hopfield_Network/build
 
 build all: phony all$:Release
 

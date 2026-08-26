@@ -4,14 +4,14 @@
 
 
 # Configuration directories and files
-SourceDirectory: /home/ubuntu/Hopfield_Network
-BuildDirectory: /home/ubuntu/Hopfield_Network/build
+SourceDirectory: /home/giorgia/Hopfield_Network
+BuildDirectory: /home/giorgia/Hopfield_Network/build
 
 # Where to place the cost data store
 CostDataFile: 
 
 # Site is something like machine.domain, i.e. pragmatic.crd
-Site: AmandaPC
+Site: DESKTOP-U6BE2UG
 
 # Build name is osname-revision-compiler, i.e. Linux-2.4.2-2smp-c++
 BuildName: Linux-c++
@@ -27,7 +27,7 @@ SubmitInactivityTimeout:
 NightlyStartTime: 00:00:00 EDT
 
 # Commands for the build/test/submit cycle
-ConfigureCommand: "/usr/bin/cmake" "/home/ubuntu/Hopfield_Network"
+ConfigureCommand: "/usr/bin/cmake" "/home/giorgia/Hopfield_Network"
 MakeCommand: /usr/bin/cmake --build . --config "${CTEST_CONFIGURATION_TYPE}"
 DefaultCTestConfigurationType: Release
 

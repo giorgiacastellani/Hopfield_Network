@@ -211,33 +211,41 @@ build ContinuousSubmit$:Release: phony CMakeFiles/ContinuousSubmit-Release
 
 build cmake_object_order_depends_target_HopfieldNetwork_RELEASE: phony || CMakeFiles/HopfieldNetwork.dir
 
-build CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/giorgia/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/main.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/giorgia/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/giorgia/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
+build CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_Release /home/giorgia/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/Release/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.pdb
 
 
 # =============================================================================
@@ -253,8 +261,9 @@ build Release/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Release CM
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/Release
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/Release/
   TARGET_FILE = Release/HopfieldNetwork
-  TARGET_PDB = HopfieldNetwork.dbg
+  TARGET_PDB = Release/HopfieldNetwork.pdb
 
 # =============================================================================
 # Object build statements for EXECUTABLE target HopfieldNetwork.t
@@ -265,33 +274,41 @@ build Release/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Release CM
 
 build cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE: phony || CMakeFiles/HopfieldNetwork.t.dir
 
-build CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/giorgia/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/giorgia/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/giorgia/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/ubuntu/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
+build CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_Release /home/giorgia/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELEASE
   DEFINES = -DCMAKE_INTDIR=\"Release\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/Release/tests/test.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release/tests
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/Release/
+  TARGET_PDB = Release/HopfieldNetwork.t.pdb
 
 
 # =============================================================================
@@ -307,15 +324,16 @@ build Release/HopfieldNetwork.t: CXX_EXECUTABLE_LINKER__HopfieldNetwork.2et_Rele
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/Release
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/Release/
   TARGET_FILE = Release/HopfieldNetwork.t
-  TARGET_PDB = HopfieldNetwork.t.dbg
+  TARGET_PDB = Release/HopfieldNetwork.t.pdb
 
 
 #############################################
 # Custom command for CMakeFiles/Experimental-Release
 
 build CMakeFiles/Experimental-Release | ${cmake_ninja_workdir}CMakeFiles/Experimental-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D Experimental
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D Experimental
   pool = console
 
 
@@ -323,7 +341,7 @@ build CMakeFiles/Experimental-Release | ${cmake_ninja_workdir}CMakeFiles/Experim
 # Custom command for CMakeFiles/Nightly-Release
 
 build CMakeFiles/Nightly-Release | ${cmake_ninja_workdir}CMakeFiles/Nightly-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D Nightly
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D Nightly
   pool = console
 
 
@@ -331,7 +349,7 @@ build CMakeFiles/Nightly-Release | ${cmake_ninja_workdir}CMakeFiles/Nightly-Rele
 # Custom command for CMakeFiles/Continuous-Release
 
 build CMakeFiles/Continuous-Release | ${cmake_ninja_workdir}CMakeFiles/Continuous-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D Continuous
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D Continuous
   pool = console
 
 
@@ -339,7 +357,7 @@ build CMakeFiles/Continuous-Release | ${cmake_ninja_workdir}CMakeFiles/Continuou
 # Custom command for CMakeFiles/NightlyMemoryCheck-Release
 
 build CMakeFiles/NightlyMemoryCheck-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyMemoryCheck-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyMemoryCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyMemoryCheck
   pool = console
 
 
@@ -347,7 +365,7 @@ build CMakeFiles/NightlyMemoryCheck-Release | ${cmake_ninja_workdir}CMakeFiles/N
 # Custom command for CMakeFiles/NightlyStart-Release
 
 build CMakeFiles/NightlyStart-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyStart-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyStart
   pool = console
 
 
@@ -355,7 +373,7 @@ build CMakeFiles/NightlyStart-Release | ${cmake_ninja_workdir}CMakeFiles/Nightly
 # Custom command for CMakeFiles/NightlyUpdate-Release
 
 build CMakeFiles/NightlyUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyUpdate-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyUpdate
   pool = console
 
 
@@ -363,7 +381,7 @@ build CMakeFiles/NightlyUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/Nightl
 # Custom command for CMakeFiles/NightlyConfigure-Release
 
 build CMakeFiles/NightlyConfigure-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyConfigure-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyConfigure
   pool = console
 
 
@@ -371,7 +389,7 @@ build CMakeFiles/NightlyConfigure-Release | ${cmake_ninja_workdir}CMakeFiles/Nig
 # Custom command for CMakeFiles/NightlyBuild-Release
 
 build CMakeFiles/NightlyBuild-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyBuild-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyBuild
   pool = console
 
 
@@ -379,7 +397,7 @@ build CMakeFiles/NightlyBuild-Release | ${cmake_ninja_workdir}CMakeFiles/Nightly
 # Custom command for CMakeFiles/NightlyTest-Release
 
 build CMakeFiles/NightlyTest-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyTest-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyTest
   pool = console
 
 
@@ -387,7 +405,7 @@ build CMakeFiles/NightlyTest-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyT
 # Custom command for CMakeFiles/NightlyCoverage-Release
 
 build CMakeFiles/NightlyCoverage-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyCoverage-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyCoverage
   pool = console
 
 
@@ -395,7 +413,7 @@ build CMakeFiles/NightlyCoverage-Release | ${cmake_ninja_workdir}CMakeFiles/Nigh
 # Custom command for CMakeFiles/NightlyMemCheck-Release
 
 build CMakeFiles/NightlyMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles/NightlyMemCheck-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlyMemCheck
   pool = console
 
 
@@ -403,7 +421,7 @@ build CMakeFiles/NightlyMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles/Nigh
 # Custom command for CMakeFiles/NightlySubmit-Release
 
 build CMakeFiles/NightlySubmit-Release | ${cmake_ninja_workdir}CMakeFiles/NightlySubmit-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlySubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D NightlySubmit
   pool = console
 
 
@@ -411,7 +429,7 @@ build CMakeFiles/NightlySubmit-Release | ${cmake_ninja_workdir}CMakeFiles/Nightl
 # Custom command for CMakeFiles/ExperimentalStart-Release
 
 build CMakeFiles/ExperimentalStart-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalStart-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalStart
   pool = console
 
 
@@ -419,7 +437,7 @@ build CMakeFiles/ExperimentalStart-Release | ${cmake_ninja_workdir}CMakeFiles/Ex
 # Custom command for CMakeFiles/ExperimentalUpdate-Release
 
 build CMakeFiles/ExperimentalUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalUpdate-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalUpdate
   pool = console
 
 
@@ -427,7 +445,7 @@ build CMakeFiles/ExperimentalUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/E
 # Custom command for CMakeFiles/ExperimentalConfigure-Release
 
 build CMakeFiles/ExperimentalConfigure-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalConfigure-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalConfigure
   pool = console
 
 
@@ -435,7 +453,7 @@ build CMakeFiles/ExperimentalConfigure-Release | ${cmake_ninja_workdir}CMakeFile
 # Custom command for CMakeFiles/ExperimentalBuild-Release
 
 build CMakeFiles/ExperimentalBuild-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalBuild-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalBuild
   pool = console
 
 
@@ -443,7 +461,7 @@ build CMakeFiles/ExperimentalBuild-Release | ${cmake_ninja_workdir}CMakeFiles/Ex
 # Custom command for CMakeFiles/ExperimentalTest-Release
 
 build CMakeFiles/ExperimentalTest-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalTest-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalTest
   pool = console
 
 
@@ -451,7 +469,7 @@ build CMakeFiles/ExperimentalTest-Release | ${cmake_ninja_workdir}CMakeFiles/Exp
 # Custom command for CMakeFiles/ExperimentalCoverage-Release
 
 build CMakeFiles/ExperimentalCoverage-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalCoverage-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalCoverage
   pool = console
 
 
@@ -459,7 +477,7 @@ build CMakeFiles/ExperimentalCoverage-Release | ${cmake_ninja_workdir}CMakeFiles
 # Custom command for CMakeFiles/ExperimentalMemCheck-Release
 
 build CMakeFiles/ExperimentalMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalMemCheck-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalMemCheck
   pool = console
 
 
@@ -467,7 +485,7 @@ build CMakeFiles/ExperimentalMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles
 # Custom command for CMakeFiles/ExperimentalSubmit-Release
 
 build CMakeFiles/ExperimentalSubmit-Release | ${cmake_ninja_workdir}CMakeFiles/ExperimentalSubmit-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalSubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ExperimentalSubmit
   pool = console
 
 
@@ -475,7 +493,7 @@ build CMakeFiles/ExperimentalSubmit-Release | ${cmake_ninja_workdir}CMakeFiles/E
 # Custom command for CMakeFiles/ContinuousStart-Release
 
 build CMakeFiles/ContinuousStart-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousStart-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousStart
   pool = console
 
 
@@ -483,7 +501,7 @@ build CMakeFiles/ContinuousStart-Release | ${cmake_ninja_workdir}CMakeFiles/Cont
 # Custom command for CMakeFiles/ContinuousUpdate-Release
 
 build CMakeFiles/ContinuousUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousUpdate-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousUpdate
   pool = console
 
 
@@ -491,7 +509,7 @@ build CMakeFiles/ContinuousUpdate-Release | ${cmake_ninja_workdir}CMakeFiles/Con
 # Custom command for CMakeFiles/ContinuousConfigure-Release
 
 build CMakeFiles/ContinuousConfigure-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousConfigure-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousConfigure
   pool = console
 
 
@@ -499,7 +517,7 @@ build CMakeFiles/ContinuousConfigure-Release | ${cmake_ninja_workdir}CMakeFiles/
 # Custom command for CMakeFiles/ContinuousBuild-Release
 
 build CMakeFiles/ContinuousBuild-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousBuild-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousBuild
   pool = console
 
 
@@ -507,7 +525,7 @@ build CMakeFiles/ContinuousBuild-Release | ${cmake_ninja_workdir}CMakeFiles/Cont
 # Custom command for CMakeFiles/ContinuousTest-Release
 
 build CMakeFiles/ContinuousTest-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousTest-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousTest
   pool = console
 
 
@@ -515,7 +533,7 @@ build CMakeFiles/ContinuousTest-Release | ${cmake_ninja_workdir}CMakeFiles/Conti
 # Custom command for CMakeFiles/ContinuousCoverage-Release
 
 build CMakeFiles/ContinuousCoverage-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousCoverage-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousCoverage
   pool = console
 
 
@@ -523,7 +541,7 @@ build CMakeFiles/ContinuousCoverage-Release | ${cmake_ninja_workdir}CMakeFiles/C
 # Custom command for CMakeFiles/ContinuousMemCheck-Release
 
 build CMakeFiles/ContinuousMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousMemCheck-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousMemCheck
   pool = console
 
 
@@ -531,7 +549,7 @@ build CMakeFiles/ContinuousMemCheck-Release | ${cmake_ninja_workdir}CMakeFiles/C
 # Custom command for CMakeFiles/ContinuousSubmit-Release
 
 build CMakeFiles/ContinuousSubmit-Release | ${cmake_ninja_workdir}CMakeFiles/ContinuousSubmit-Release: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousSubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C Release -D ContinuousSubmit
   pool = console
 
 build HopfieldNetwork.t$:Release: phony Release/HopfieldNetwork.t
@@ -540,7 +558,7 @@ build HopfieldNetwork$:Release: phony Release/HopfieldNetwork
 
 
 #############################################
-# Folder: /home/ubuntu/Hopfield_Network/build
+# Folder: /home/giorgia/Hopfield_Network/build
 
 build all$:Release: phony Release/HopfieldNetwork Release/HopfieldNetwork.t
 

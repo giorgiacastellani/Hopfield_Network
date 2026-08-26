@@ -7,51 +7,56 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <filesystem>
 
-// Funzione scolastica standard per mostrare due immagini affiancate
-void showResults(const std::string& path_corrotto,
+void showResults(const std::string& path_clean,
+                 const std::string& path_corrotto,
                  const std::string& path_ricostruito)
 {
-  sf::Texture tex1, tex2;
+    sf::Texture tex_clean, tex1, tex2;
 
-  // Caricamento texture da file
-  if (!tex1.loadFromFile(path_corrotto)
-      || !tex2.loadFromFile(path_ricostruito)) {
-    return;
-  }
-
-  // Creazione finestra SFML (800x400 pixel)
-  sf::RenderWindow window(sf::VideoMode(800, 400),
-                          "Hopfield Network - Confronto Pattern");
-
-  // Creazione degli sprite dalle texture
-  sf::Sprite sprite1(tex1);
-  sf::Sprite sprite2(tex2);
-
-  // Ingrandimento 4x per visualizzare bene le immagini piccole
-  sprite1.setScale(4.0f, 4.0f);
-  sprite2.setScale(4.0f, 4.0f);
-
-  // Posizionamento del secondo sprite a destra (offset di 400px)
-  sprite2.setPosition(400.0f, 0.0f);
-
-  // Loop principale di rendering SFML
-  while (window.isOpen()) {
-    sf::Event event;
-    while (window.pollEvent(event)) {
-      // Chiusura con X della finestra o premendo ESC
-      if (event.type == sf::Event::Closed
-          || (event.type == sf::Event::KeyPressed
-              && event.key.code == sf::Keyboard::Escape)) {
-        window.close();
-      }
+    // Caricamento delle 3 texture da file
+    if (!tex_clean.loadFromFile(path_clean) ||
+        !tex1.loadFromFile(path_corrotto) ||
+        !tex2.loadFromFile(path_ricostruito)) {
+        std::cerr << "Error loading images for display!\n";
+        return;
     }
 
-    window.clear();
-    window.draw(sprite1);
-    window.draw(sprite2);
-    window.display();
-  }
+    // Finestra allargata a 1200x400 (3 immagini da 400px affiancate)
+    sf::RenderWindow window(sf::VideoMode(1200, 400),
+                            "Hopfield Network - Clean vs Corrupted vs Reconstructed");
+
+    sf::Sprite sprite_clean(tex_clean);
+    sf::Sprite sprite1(tex1);
+    sf::Sprite sprite2(tex2);
+
+    // Zoom 4x per tutte le immagini
+    sprite_clean.setScale(4.0f, 4.0f);
+    sprite1.setScale(4.0f, 4.0f);
+    sprite2.setScale(4.0f, 4.0f);
+
+    // Posizionamento orizzontale: 0px (Sinistra), 400px (Centro), 800px (Destra)
+    sprite_clean.setPosition(0.0f, 0.0f);
+    sprite1.setPosition(400.0f, 0.0f);
+    sprite2.setPosition(800.0f, 0.0f);
+
+    // Loop principale di rendering
+    while (window.isOpen()) {
+        sf::Event event;
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed ||
+                (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)) {
+                window.close();
+            }
+        }
+
+        window.clear();
+        window.draw(sprite_clean);
+        window.draw(sprite1);
+        window.draw(sprite2);
+        window.display();
+    }
 }
 
 int main()
@@ -65,7 +70,7 @@ int main()
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
   std::size_t P             = 3; // numero di immagini da caricare
 
-  // float noise_rate = 0.00f;
+  float noise_rate = 0.50f;
   float cut_ratio = 0.30f;
 
   Hopfield::NetworkTrainer trainer(N);
@@ -74,7 +79,7 @@ int main()
   //--------------------------------
   //--- PRIMA FASE: ACQUISIZIONE ---
   //--------------------------------
-  std::cout << "\n === ACQUISIZIONE DEI PATTERN === \n";
+  std::cout << "\n === PATTERN ACQUISITION === \n";
 
   for (std::size_t i = 0; i < P; ++i) {
     sf::Image original_image;
@@ -91,14 +96,14 @@ int main()
     Hopfield::HopfieldPattern ready_pattern =
         pattern.interpolate(original_image, targetWidth, targetHeight);
 
-    std::cout << "Pattern " << i << " acquisito con successo ("
+    std::cout << "Pattern " << i << " acquired successfully("
               << ready_pattern.getSize() << " neuroni)\n";
 
     // Salvataggio dell'immagine processata
     std::string output_filename =
         "data/images/processed/ready_img" + std::to_string(i) + ".png";
     if (ready_pattern.saveToFile(output_filename)) {
-      std::cout << "Salvato in:" << output_filename << " \n";
+      std::cout << "Saved to:" << output_filename << " \n";
     }
 
     trainer.addPattern(ready_pattern);
@@ -111,7 +116,7 @@ int main()
   std::cout << "\n=== HOPFIELD NETWORK TRAINING === \n";
 
   // Percorso del file dove salvare/leggere la matrice dei pesi
-  std::string weights_filepath = "data/text/weights.txt";
+  std::string weights_filepath = "data/weights.txt";
 
   // Matrice 2D dei pesi della rete
   std::vector<std::vector<double>> weights;
@@ -119,13 +124,13 @@ int main()
   // FLAG DI CONTROLLO:
   // 'true' per ricalcolare la matrice tramite Hebb.
   // 'false' per saltare l'addestramento e caricare direttamente i pesi da file.
-  bool recalculate_weights = false;
+  bool recalculate_weights = true;
 
   // Controlla se il file "weights.txt" esiste già sul disco
   bool file_exists = std::filesystem::exists(weights_filepath);
 
   // Se richiesto esplicitamente OPPURE se il file non esiste ancora su disco...
-  if (recalculate_weights || !file_exists) {
+  if ( !file_exists) {
     std::cout << "Calculating new weight matrix (Hebb's Rule)...\n";
 
     // Calcola la matrice analizzando i pattern
@@ -145,22 +150,10 @@ int main()
               << weights_filepath << "')...\n";
     weights = trainer.loadWeightsFromFile(weights_filepath);
   }
+   
 
-  //--------------------------------------------------------------------
-  //--- SECONDA FASE: ADDESTRAMENTO E CALCOLO DELLA MATRICE DEI PESI ---
-  //--------------------------------------------------------------------
-  // std::cout << "\n=== ADDESTRAMENTO RETE DI HOPFIELD === \n";
 
-  // std::vector<std::vector<double>> weights = trainer.train();
-  // std::string weights_filepath             = "data/text/weights.txt";
-
-  // if (trainer.saveWeightsToFile(weights_filepath, weights)) {
-  //   std::cout << "Matrice dei pesi salvata con successo in '"
-  //             << weights_filepath << "'\n";
-  // } else {
-  //   std::cerr << "Errore nel salvataggio della matrice dei pesi!\n";
-  //   return 1;
-  // }
+  
   //--------------------------------------------------------------------
   //--- SELEZIONE DELL'IMMAGINE DA PROCESSARE VIA TERMINALE ---
   //--------------------------------------------------------------------
@@ -198,110 +191,69 @@ int main()
   std::size_t start_idx = (choice == -1) ? 0 : static_cast<std::size_t>(choice);
   std::size_t end_idx   = (choice == -1) ? original_patterns.size()
                                          : static_cast<std::size_t>(choice + 1);
-
-  /*
-
-
-
-
-
-
+//-------------------------------------------------------------------------
+    //--- THIRD PHASE: CORRUPTED INPUT GENERATION ---
     //-------------------------------------------------------------------------
-    //--- TERZA FASE: CREAZIONE DEI PATTERN CORROTTI ---
+    std::cout << "\n=== CORRUPTED INPUT GENERATION ===\n";
+
+    int corruption_method = 1;
+    std::cout << "Select corruption method:\n";
+    std::cout << " 1. Random Noise\n";
+    std::cout << " 2. Systematic Cut\n";
+    std::cout << "Choice (1 or 2): ";
+    std::cin >> corruption_method;
+
+    // Vector to store all selected corrupted patterns
+    std::vector<Hopfield::HopfieldPattern> corrupted_patterns(original_patterns.size());
+    std::string prefix = (corruption_method == 1) ? "noise_" : "cut_";
+
+    for (std::size_t i = start_idx; i < end_idx; ++i) {
+        const Hopfield::HopfieldPattern& clean_pattern = original_patterns[i];
+        Hopfield::HopfieldPattern corrupted_pattern;
+
+        if (corruption_method == 1) {
+            corrupted_pattern = clean_pattern.corruptNoise(noise_rate);
+        } else {
+            corrupted_pattern = clean_pattern.corruptSystematic(cut_ratio);
+        }
+
+        std::string corrupted_filename =
+            "data/images/corrupted/corrupted_" + prefix + std::to_string(i) + ".png";
+        corrupted_pattern.saveToFile(corrupted_filename);
+        corrupted_patterns[i] = corrupted_pattern;
+
+        std::cout << "Pattern " << i << " corrupted successfully -> Generated: "
+                  << corrupted_filename << "\n";
+    }
+//-------------------------------------------------------------------------
+    //--- FOURTH PHASE: PATTERN RECONSTRUCTION AND DISPLAY ---
     //-------------------------------------------------------------------------
+    std::cout << "\n=== PATTERN RECONSTRUCTION ===\n";
 
-    // caso due funzioni separate
-    std::cout << "\n=== GENERAZIONE INPUT CORROTTI ===\n";
-
-    // Vettori per conservare in memoria tutti e 5 i pattern corrotti
-    std::vector<Hopfield::HopfieldPattern> noise_patterns(
-        original_patterns.size());
-  std::vector<Hopfield::HopfieldPattern> cut_patterns(original_patterns.size());
-
-  for (std::size_t i = start_idx; i < end_idx; ++i) {
-    const Hopfield::HopfieldPattern& pattern_pulito = original_patterns[i];
-
-    // 1. Rumore casuale
-    /* Hopfield::HopfieldPattern input_rumore =
-         pattern_pulito.corruptNoise(noise_rate);
-
-     std::string noise_file =
-         "data/images/corrupted/corrupted_noise_" + std::to_string(i) + ".png";
-     input_rumore.saveToFile(noise_file);
-     noise_patterns[i] = input_rumore; // lo mette nella posizione i-ma
-
-  // 2. Taglio sistematico
-  Hopfield::HopfieldPattern input_taglio =
-      pattern_pulito.corruptSystematic(cut_ratio);
-
-  std::string cut_file = "data/images/corrupted" + std::to_string(i) + ".png";
-  input_taglio.saveToFile(cut_file);
-  cut_patterns[i] = input_taglio; // posizione i.ma
-
-  std::cout << "Pattern " << i
-            << " corrotto con successo -> Generato:<< noise_file << " e "
-            << cut_file << "\n";
-}
-
-//----------------------------------------------
-//--- QUARTA FASE: RICOSTRUZIONE DEI PATTERN ---
-//----------------------------------------------
-std::cout << "\n=== RICOSTRUZIONE DEI PATTERN ===\n";
-
-if (cut_ratio == 0.0f) {
-  std::cout << "A null corruption factor was selected\n";
-} else {
-  for (std::size_t i = start_idx; i < end_idx; ++i) {
-    Hopfield::HopfieldPattern pattern = cut_patterns[i];
-    patternUpdate(pattern, weights);
-
-    std::string recall_from_cut_file =
-        "data/images/reconstructed/reconstructed_cut_" + std::to_string(i)
-        + ".png";
-    pattern.saveToFile(recall_from_cut_file);
-  }
-
-  // 1. Ricostruzione da rumore
-  if (noise_rate == 0.0f) {
-    std::cout << "I pattern sono stati corrotti mediante un'inversione "
-                 "sistematica circoscritta a parte dell'immagine\n";
-  } else {
     for (std::size_t i = start_idx; i < end_idx; ++i) {
-      Hopfield::HopfieldPattern pattern = noise_patterns[i];
-      patternUpdate(pattern, weights);
+        // Percorsi dei file usati sia per la lettura/scrittura che per il display
+        std::string clean_file     = "data/images/processed/ready_img" + std::to_string(i) + ".png";
+        std::string corrupted_file = "data/images/corrupted/corrupted_" + prefix + std::to_string(i) + ".png";
+        std::string recall_file    = "data/images/reconstructed/reconstructed_" + prefix + std::to_string(i) + ".png";
 
-      std::string recall_from_noise_file =
-          "data/images/reconstructed/reconstructed_noise_" + std::to_string(i)
-          + ".png";
-      pattern.saveToFile(recall_from_noise_file);
+        // Recupero del pattern corrotto
+        Hopfield::HopfieldPattern pattern = corrupted_patterns[i];
+
+        // ESECUZIONE DELLA RICOSTRUZIONE TRAMITE RETE DI HOPFIELD
+        patternUpdate(pattern, weights);
+
+        // Salvataggio dell'immagine ricostruita
+        pattern.saveToFile(recall_file);
+
+        std::cout << "Pattern " << i << " reconstructed successfully -> Saved to: "
+                  << recall_file << "\n";
+
+        // Mostra le tre immagini affiancate (Pulita | Corrotta | Ricostruita)
+        showResults(clean_file, corrupted_file, recall_file);
     }
-  }
-
-  // 2. Ricostruzione da taglio
-  if (cut_ratio == 0.0f) {
-    std::cout << "I pattern sono stati corrotti mediante rumore casuale\n";
-  } else {
-    for (std::size_t i = start_idx; i < end_idx; ++i) {
-      Hopfield::HopfieldPattern pattern = cut_patterns[i];
-      patternUpdate(pattern, weights);
-
-      std::string recall_from_cut_file =
-          "data/images/reconstructed/reconstructed_cut_" + std::to_string(i)
-          + ".png";
-      pattern.saveToFile(recall_from_cut_file);
-    }
-  }
-  for (std::size_t i = start_idx; i < end_idx; ++i) {
-    std::string noise_file =
-        "data/images/corrupted/corrupted_noise_" + std::to_string(i) + ".png";
-    std::string rec_file = "data/images/reconstructed/reconstructed_noise_"
-                         + std::to_string(i) + ".png";
-
-    showResults(noise_file, rec_file);
-  }
-  */
+  
   std::cout << "\n=== ESECUZIONE COMPLETATA CON SUCCESSO ===\n";
 
   return 0;
 }
-}
+

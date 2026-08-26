@@ -1,4 +1,4 @@
-# Install script for directory: /home/ubuntu/Hopfield_Network
+# Install script for directory: /home/giorgia/Hopfield_Network
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/ubuntu/Hopfield_Network/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/giorgia/Hopfield_Network/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

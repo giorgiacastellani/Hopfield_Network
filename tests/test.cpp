@@ -3,6 +3,8 @@
 #include "../include/acquisition.hpp"
 #include "../include/recall.hpp"
 #include "../include/training.hpp"
+#include <fstream>
+#include <filesystem>
 
 // https://github.com/doctest/doctest
 
@@ -394,7 +396,7 @@ TEST_CASE("Systematic pattern corruption")
   }
 }
 
-/* TEST_CASE("Random noise pattern corruption")
+TEST_CASE("Random noise pattern corruption")
 {
   std::vector<int> data(100, 1); // 100 pixel invece di 10
   Hopfield::HopfieldPattern original(100, 1, data);
@@ -417,7 +419,7 @@ TEST_CASE("Systematic pattern corruption")
   // errore casuale
   CHECK(inverted_count >= 10);
   CHECK(inverted_count <= 50);
-} */
+} 
 
 //-----------------------------
 //--- TRAINING MODULE TESTS ---
@@ -684,7 +686,7 @@ TEST_CASE("patternUpdate method")
   {
     // Matrice di pesi per un pattern semplice [1, -1]
     std::vector<std::vector<double>> weights = {{0.0, -1.0}, {-1.0, 0.0}};
-    Hopfield::HopfieldPattern stable_pattern({1, -1});
+    Hopfield::HopfieldPattern stable_pattern(std::vector<int>{1, -1});
     Hopfield::HopfieldPattern original_copy = stable_pattern;
 
     Hopfield::patternUpdate(stable_pattern, weights);
@@ -698,8 +700,8 @@ TEST_CASE("patternUpdate method")
     std::vector<std::vector<double>> weights = {{0.0, 1.0}, {1.0, 0.0}};
 
     // Pattern corrotto [1, -1]
-    Hopfield::HopfieldPattern corrupted_pattern({1, -1});
-    Hopfield::HopfieldPattern expected_pattern({1, 1});
+    Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{1, -1});
+    Hopfield::HopfieldPattern expected_pattern(std::vector<int>{1, 1});
 
     Hopfield::patternUpdate(corrupted_pattern, weights);
 

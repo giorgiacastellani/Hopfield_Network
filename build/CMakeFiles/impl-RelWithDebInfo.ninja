@@ -211,33 +211,41 @@ build ContinuousSubmit$:RelWithDebInfo: phony CMakeFiles/ContinuousSubmit-RelWit
 
 build cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO: phony || CMakeFiles/HopfieldNetwork.dir
 
-build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/main.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/main.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.pdb
 
-build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.pdb
 
 
 # =============================================================================
@@ -253,8 +261,9 @@ build RelWithDebInfo/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Rel
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.dir/RelWithDebInfo/
   TARGET_FILE = RelWithDebInfo/HopfieldNetwork
-  TARGET_PDB = HopfieldNetwork.dbg
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.pdb
 
 # =============================================================================
 # Object build statements for EXECUTABLE target HopfieldNetwork.t
@@ -265,33 +274,41 @@ build RelWithDebInfo/HopfieldNetwork: CXX_EXECUTABLE_LINKER__HopfieldNetwork_Rel
 
 build cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO: phony || CMakeFiles/HopfieldNetwork.t.dir
 
-build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/acquisition.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/acquisition.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/training.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/training.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/src/recall.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src/recall.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/src
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.t.pdb
 
-build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/ubuntu/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
+build CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o: CXX_COMPILER__HopfieldNetwork.2et_unscanned_RelWithDebInfo /home/giorgia/Hopfield_Network/tests/test.cpp || cmake_object_order_depends_target_HopfieldNetwork.t_RELWITHDEBINFO
   DEFINES = -DCMAKE_INTDIR=\"RelWithDebInfo\"
   DEP_FILE = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests/test.cpp.o.d
   FLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   OBJECT_FILE_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/tests
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.t.pdb
 
 
 # =============================================================================
@@ -307,15 +324,16 @@ build RelWithDebInfo/HopfieldNetwork.t: CXX_EXECUTABLE_LINKER__HopfieldNetwork.2
   OBJECT_DIR = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/HopfieldNetwork.t.dir/RelWithDebInfo/
   TARGET_FILE = RelWithDebInfo/HopfieldNetwork.t
-  TARGET_PDB = HopfieldNetwork.t.dbg
+  TARGET_PDB = RelWithDebInfo/HopfieldNetwork.t.pdb
 
 
 #############################################
 # Custom command for CMakeFiles/Experimental-RelWithDebInfo
 
 build CMakeFiles/Experimental-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/Experimental-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Experimental
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Experimental
   pool = console
 
 
@@ -323,7 +341,7 @@ build CMakeFiles/Experimental-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/
 # Custom command for CMakeFiles/Nightly-RelWithDebInfo
 
 build CMakeFiles/Nightly-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/Nightly-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Nightly
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Nightly
   pool = console
 
 
@@ -331,7 +349,7 @@ build CMakeFiles/Nightly-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/Night
 # Custom command for CMakeFiles/Continuous-RelWithDebInfo
 
 build CMakeFiles/Continuous-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/Continuous-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Continuous
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D Continuous
   pool = console
 
 
@@ -339,7 +357,7 @@ build CMakeFiles/Continuous-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/Co
 # Custom command for CMakeFiles/NightlyMemoryCheck-RelWithDebInfo
 
 build CMakeFiles/NightlyMemoryCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyMemoryCheck-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyMemoryCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyMemoryCheck
   pool = console
 
 
@@ -347,7 +365,7 @@ build CMakeFiles/NightlyMemoryCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMake
 # Custom command for CMakeFiles/NightlyStart-RelWithDebInfo
 
 build CMakeFiles/NightlyStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyStart-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyStart
   pool = console
 
 
@@ -355,7 +373,7 @@ build CMakeFiles/NightlyStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/
 # Custom command for CMakeFiles/NightlyUpdate-RelWithDebInfo
 
 build CMakeFiles/NightlyUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyUpdate-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyUpdate
   pool = console
 
 
@@ -363,7 +381,7 @@ build CMakeFiles/NightlyUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles
 # Custom command for CMakeFiles/NightlyConfigure-RelWithDebInfo
 
 build CMakeFiles/NightlyConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyConfigure-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyConfigure
   pool = console
 
 
@@ -371,7 +389,7 @@ build CMakeFiles/NightlyConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFi
 # Custom command for CMakeFiles/NightlyBuild-RelWithDebInfo
 
 build CMakeFiles/NightlyBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyBuild-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyBuild
   pool = console
 
 
@@ -379,7 +397,7 @@ build CMakeFiles/NightlyBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/
 # Custom command for CMakeFiles/NightlyTest-RelWithDebInfo
 
 build CMakeFiles/NightlyTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyTest-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyTest
   pool = console
 
 
@@ -387,7 +405,7 @@ build CMakeFiles/NightlyTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/N
 # Custom command for CMakeFiles/NightlyCoverage-RelWithDebInfo
 
 build CMakeFiles/NightlyCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyCoverage-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyCoverage
   pool = console
 
 
@@ -395,7 +413,7 @@ build CMakeFiles/NightlyCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFil
 # Custom command for CMakeFiles/NightlyMemCheck-RelWithDebInfo
 
 build CMakeFiles/NightlyMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlyMemCheck-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlyMemCheck
   pool = console
 
 
@@ -403,7 +421,7 @@ build CMakeFiles/NightlyMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFil
 # Custom command for CMakeFiles/NightlySubmit-RelWithDebInfo
 
 build CMakeFiles/NightlySubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/NightlySubmit-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlySubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D NightlySubmit
   pool = console
 
 
@@ -411,7 +429,7 @@ build CMakeFiles/NightlySubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles
 # Custom command for CMakeFiles/ExperimentalStart-RelWithDebInfo
 
 build CMakeFiles/ExperimentalStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalStart-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalStart
   pool = console
 
 
@@ -419,7 +437,7 @@ build CMakeFiles/ExperimentalStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeF
 # Custom command for CMakeFiles/ExperimentalUpdate-RelWithDebInfo
 
 build CMakeFiles/ExperimentalUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalUpdate-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalUpdate
   pool = console
 
 
@@ -427,7 +445,7 @@ build CMakeFiles/ExperimentalUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMake
 # Custom command for CMakeFiles/ExperimentalConfigure-RelWithDebInfo
 
 build CMakeFiles/ExperimentalConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalConfigure-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalConfigure
   pool = console
 
 
@@ -435,7 +453,7 @@ build CMakeFiles/ExperimentalConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CM
 # Custom command for CMakeFiles/ExperimentalBuild-RelWithDebInfo
 
 build CMakeFiles/ExperimentalBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalBuild-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalBuild
   pool = console
 
 
@@ -443,7 +461,7 @@ build CMakeFiles/ExperimentalBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeF
 # Custom command for CMakeFiles/ExperimentalTest-RelWithDebInfo
 
 build CMakeFiles/ExperimentalTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalTest-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalTest
   pool = console
 
 
@@ -451,7 +469,7 @@ build CMakeFiles/ExperimentalTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFi
 # Custom command for CMakeFiles/ExperimentalCoverage-RelWithDebInfo
 
 build CMakeFiles/ExperimentalCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalCoverage-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalCoverage
   pool = console
 
 
@@ -459,7 +477,7 @@ build CMakeFiles/ExperimentalCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMa
 # Custom command for CMakeFiles/ExperimentalMemCheck-RelWithDebInfo
 
 build CMakeFiles/ExperimentalMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalMemCheck-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalMemCheck
   pool = console
 
 
@@ -467,7 +485,7 @@ build CMakeFiles/ExperimentalMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMa
 # Custom command for CMakeFiles/ExperimentalSubmit-RelWithDebInfo
 
 build CMakeFiles/ExperimentalSubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ExperimentalSubmit-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalSubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ExperimentalSubmit
   pool = console
 
 
@@ -475,7 +493,7 @@ build CMakeFiles/ExperimentalSubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMake
 # Custom command for CMakeFiles/ContinuousStart-RelWithDebInfo
 
 build CMakeFiles/ContinuousStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousStart-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousStart
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousStart
   pool = console
 
 
@@ -483,7 +501,7 @@ build CMakeFiles/ContinuousStart-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFil
 # Custom command for CMakeFiles/ContinuousUpdate-RelWithDebInfo
 
 build CMakeFiles/ContinuousUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousUpdate-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousUpdate
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousUpdate
   pool = console
 
 
@@ -491,7 +509,7 @@ build CMakeFiles/ContinuousUpdate-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFi
 # Custom command for CMakeFiles/ContinuousConfigure-RelWithDebInfo
 
 build CMakeFiles/ContinuousConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousConfigure-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousConfigure
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousConfigure
   pool = console
 
 
@@ -499,7 +517,7 @@ build CMakeFiles/ContinuousConfigure-RelWithDebInfo | ${cmake_ninja_workdir}CMak
 # Custom command for CMakeFiles/ContinuousBuild-RelWithDebInfo
 
 build CMakeFiles/ContinuousBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousBuild-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousBuild
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousBuild
   pool = console
 
 
@@ -507,7 +525,7 @@ build CMakeFiles/ContinuousBuild-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFil
 # Custom command for CMakeFiles/ContinuousTest-RelWithDebInfo
 
 build CMakeFiles/ContinuousTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousTest-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousTest
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousTest
   pool = console
 
 
@@ -515,7 +533,7 @@ build CMakeFiles/ContinuousTest-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFile
 # Custom command for CMakeFiles/ContinuousCoverage-RelWithDebInfo
 
 build CMakeFiles/ContinuousCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousCoverage-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousCoverage
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousCoverage
   pool = console
 
 
@@ -523,7 +541,7 @@ build CMakeFiles/ContinuousCoverage-RelWithDebInfo | ${cmake_ninja_workdir}CMake
 # Custom command for CMakeFiles/ContinuousMemCheck-RelWithDebInfo
 
 build CMakeFiles/ContinuousMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousMemCheck-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousMemCheck
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousMemCheck
   pool = console
 
 
@@ -531,7 +549,7 @@ build CMakeFiles/ContinuousMemCheck-RelWithDebInfo | ${cmake_ninja_workdir}CMake
 # Custom command for CMakeFiles/ContinuousSubmit-RelWithDebInfo
 
 build CMakeFiles/ContinuousSubmit-RelWithDebInfo | ${cmake_ninja_workdir}CMakeFiles/ContinuousSubmit-RelWithDebInfo: CUSTOM_COMMAND
-  COMMAND = cd /home/ubuntu/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousSubmit
+  COMMAND = cd /home/giorgia/Hopfield_Network/build && /usr/bin/ctest -C RelWithDebInfo -D ContinuousSubmit
   pool = console
 
 build HopfieldNetwork.t$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork.t
@@ -540,7 +558,7 @@ build HopfieldNetwork$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork
 
 
 #############################################
-# Folder: /home/ubuntu/Hopfield_Network/build
+# Folder: /home/giorgia/Hopfield_Network/build
 
 build all$:RelWithDebInfo: phony RelWithDebInfo/HopfieldNetwork RelWithDebInfo/HopfieldNetwork.t
 
