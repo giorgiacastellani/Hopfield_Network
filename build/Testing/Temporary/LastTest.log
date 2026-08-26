@@ -1,50 +1,32 @@
-Start testing: Aug 21 21:15 CEST
+Start testing: Aug 26 18:04 CEST
 ----------------------------------------------------------
-1/1 Testing: progetto.t
-1/1 Test: progetto.t
-Command: "/home/ubuntu/Hopfield_Network/build/Debug/progetto.t"
+1/1 Testing: HopfieldNetwork.t
+1/1 Test: HopfieldNetwork.t
+Command: "/home/ubuntu/Hopfield_Network/build/Debug/HopfieldNetwork.t"
 Directory: /home/ubuntu/Hopfield_Network/build
-"progetto.t" start time: Aug 21 21:15 CEST
+"HopfieldNetwork.t" start time: Aug 26 18:04 CEST
 Output:
 ----------------------------------------------------------
 [doctest] doctest version is "2.4.11"
 [doctest] run with "--help" for options
+Energia associata al pattern corrotto: -1.3
+Energia associata al pattern ricostruito: -4.5
+Energia associata al pattern ricostruito: -4.5
+Energia associata al pattern corrotto: -1.3
+Energia associata al pattern ricostruito: -4.5
+Energia associata al pattern ricostruito: -4.5
+La matrice dei pesi deve essere quadrata e la sua dimensione deve coincidere con N! 
+La matrice dei pesi deve essere quadrata e la sua dimensione deve coincidere con N! 
 ===============================================================================
-/home/ubuntu/Hopfield_Network/test.cpp:334:
-TEST CASE:  NetworkTrainer - Training and Weight Management
-  Validation of Added Patterns
-
-/home/ubuntu/Hopfield_Network/test.cpp:334: ERROR: test case THREW exception: exception thrown in subcase - will translate later when the whole test case has been exited (cannot translate while there is an active exception)
-
-===============================================================================
-/home/ubuntu/Hopfield_Network/test.cpp:334:
-TEST CASE:  NetworkTrainer - Training and Weight Management
-
-DEEPEST SUBCASE STACK REACHED (DIFFERENT FROM THE CURRENT ONE):
-  Validation of Added Patterns
-
-/home/ubuntu/Hopfield_Network/test.cpp:334: ERROR: test case THREW exception: Dimensione del pattern non valida!
-
-La matrice dei pesi e' vuota!
-
- Matrice dei Pesi W di dimensione1x1
-La matrice fornita non è quadrata! 
-
- Matrice dei Pesi W di dimensione4x4
-   0.00   -0.25    0.25   -0.25 
-  -0.25    0.00   -0.25    0.25 
-   0.25   -0.25    0.00   -0.25 
-  -0.25    0.25   -0.25    0.00 
-===============================================================================
-[doctest] test cases:   6 |   5 passed | 1 failed | 0 skipped
-[doctest] assertions: 459 | 459 passed | 0 failed |
-[doctest] Status: FAILURE!
+[doctest] test cases:  11 |  11 passed | 0 failed | 0 skipped
+[doctest] assertions: 515 | 515 passed | 0 failed |
+[doctest] Status: SUCCESS!
 <end of output>
-Test time =   0.11 sec
+Test time =   0.26 sec
 ----------------------------------------------------------
-Test Failed.
-"progetto.t" end time: Aug 21 21:15 CEST
-"progetto.t" time elapsed: 00:00:00
+Test Passed.
+"HopfieldNetwork.t" end time: Aug 26 18:04 CEST
+"HopfieldNetwork.t" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Aug 21 21:15 CEST
+End testing: Aug 26 18:04 CEST

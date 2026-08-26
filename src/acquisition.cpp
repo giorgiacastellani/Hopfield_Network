@@ -196,7 +196,7 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
 // -- METODI DI CORRUZIONE (RECALL) --
 // corruzione tramite rumore casuale
 
-HopfieldPattern HopfieldPattern::corruptNoise(float noiseRate)
+/* HopfieldPattern HopfieldPattern::corruptNoise(float noiseRate)
     const // parametro che rappresenta la porzione di //pixel da invertire
 {
   // Creiamo una copia del pattern corrente
@@ -240,7 +240,7 @@ HopfieldPattern HopfieldPattern::corruptNoise(float noiseRate)
   }
 
   return corrupted;
-}
+} */
 // std::rand() % total_pixels: genera un numero casuale e lo limita tra 0 e
 // il n di pixel meno 1.Il valore
 // ottenuto viene salvato nella variabile temporanea pixel_index (es.

@@ -68,3 +68,14 @@
 2147	2518	1787678957369765271	Debug/HopfieldNetwork	a173c88dd152eeee
 4	1465	1787679028376431251	CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o	c2669e3af38f7065
 1465	1604	1787679028513453006	Debug/HopfieldNetwork	a173c88dd152eeee
+25	4752	1787740036872582845	CMakeFiles/HopfieldNetwork.t.dir/Debug/src/recall.cpp.o	ceedb0d19e5b8df0
+23	4760	1787740036880160286	CMakeFiles/HopfieldNetwork.dir/Debug/src/recall.cpp.o	b46b1f714efc3818
+24	5525	1787740037643597160	CMakeFiles/HopfieldNetwork.t.dir/Debug/src/training.cpp.o	b98d98b0811e83f2
+23	5537	1787740037657289469	CMakeFiles/HopfieldNetwork.dir/Debug/src/training.cpp.o	52736ec6f8ae3d8
+22	5899	1787740038017910627	CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o	c2669e3af38f7065
+5899	6375	1787740038494384382	Debug/HopfieldNetwork	a173c88dd152eeee
+26	14091	1787740046192063999	CMakeFiles/HopfieldNetwork.t.dir/Debug/tests/test.cpp.o	e000f86ebd7d6a41
+14091	14370	1787740046481893868	Debug/HopfieldNetwork.t	f747d4ac7a0dd3c1
+6	2464	1787740953261423257	CMakeFiles/HopfieldNetwork.dir/Debug/src/main.cpp.o	c2669e3af38f7065
+2465	2720	1787740953516957814	Debug/HopfieldNetwork	a173c88dd152eeee
+10	377	0	CMakeFiles/Debug/test.util	4bdb43b293aeb6a0

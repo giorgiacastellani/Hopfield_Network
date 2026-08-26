@@ -2,13 +2,11 @@
 #include "../include/recall.hpp"
 #include "../include/training.hpp"
 #include <SFML/Graphics.hpp>
-#include <cstdlib> //librerie per la causalità
+#include <cstdlib> //librerie per la casualità
 #include <ctime> //Contiene la funzione std::time(), che serve a leggere l'ora corrente del sistema
 #include <iostream>
 #include <string>
 #include <vector>
-
-#include <SFML/Graphics.hpp>
 
 // Funzione scolastica standard per mostrare due immagini affiancate
 void showResults(const std::string& path_corrotto,
@@ -67,8 +65,8 @@ int main()
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
   std::size_t P             = 3; // numero di immagini da caricare
 
-  float noise_rate = 0.00f;
-  float cut_ratio  = 0.30f;
+  // float noise_rate = 0.00f;
+  float cut_ratio = 0.30f;
 
   Hopfield::NetworkTrainer trainer(N);
   std::vector<Hopfield::HopfieldPattern> original_patterns;
@@ -201,75 +199,67 @@ int main()
   std::size_t end_idx   = (choice == -1) ? original_patterns.size()
                                          : static_cast<std::size_t>(choice + 1);
 
-  //-------------------------------------------------------------------------
-  //--- TERZA FASE: CREAZIONE DEI PATTERN CORROTTI (ENTRAMBE LE FUNZIONI) ---
-  //-------------------------------------------------------------------------
+  /*
 
-  // caso due funzioni separate
-  std::cout << "\n=== GENERAZIONE INPUT CORROTTI ===\n";
 
-  // Vettori per conservare in memoria tutti e 5 i pattern corrotti
-  std::vector<Hopfield::HopfieldPattern> noise_patterns(
-      original_patterns.size());
+
+
+
+
+    //-------------------------------------------------------------------------
+    //--- TERZA FASE: CREAZIONE DEI PATTERN CORROTTI ---
+    //-------------------------------------------------------------------------
+
+    // caso due funzioni separate
+    std::cout << "\n=== GENERAZIONE INPUT CORROTTI ===\n";
+
+    // Vettori per conservare in memoria tutti e 5 i pattern corrotti
+    std::vector<Hopfield::HopfieldPattern> noise_patterns(
+        original_patterns.size());
   std::vector<Hopfield::HopfieldPattern> cut_patterns(original_patterns.size());
 
   for (std::size_t i = start_idx; i < end_idx; ++i) {
     const Hopfield::HopfieldPattern& pattern_pulito = original_patterns[i];
 
     // 1. Rumore casuale
-    Hopfield::HopfieldPattern input_rumore =
-        pattern_pulito.corruptNoise(noise_rate);
+    /* Hopfield::HopfieldPattern input_rumore =
+         pattern_pulito.corruptNoise(noise_rate);
 
-    std::string noise_file =
-        "data/images/corrupted/corrupted_noise_" + std::to_string(i) + ".png";
-    input_rumore.saveToFile(noise_file);
-    noise_patterns[i] = input_rumore; // lo mette nella posizione i-ma
+     std::string noise_file =
+         "data/images/corrupted/corrupted_noise_" + std::to_string(i) + ".png";
+     input_rumore.saveToFile(noise_file);
+     noise_patterns[i] = input_rumore; // lo mette nella posizione i-ma
 
-    // 2. Taglio sistematico
-    Hopfield::HopfieldPattern input_taglio =
-        pattern_pulito.corruptSystematic(cut_ratio);
+  // 2. Taglio sistematico
+  Hopfield::HopfieldPattern input_taglio =
+      pattern_pulito.corruptSystematic(cut_ratio);
 
-    std::string cut_file =
-        "data/images/corrupted/corrupted_cut_" + std::to_string(i) + ".png";
-    input_taglio.saveToFile(cut_file);
-    cut_patterns[i] = input_taglio; // posizione i.ma
+  std::string cut_file = "data/images/corrupted" + std::to_string(i) + ".png";
+  input_taglio.saveToFile(cut_file);
+  cut_patterns[i] = input_taglio; // posizione i.ma
 
-    std::cout << "Pattern " << i
-              << " corrotto con successo -> Generati: " << noise_file << " e "
-              << cut_file << "\n";
+  std::cout << "Pattern " << i
+            << " corrotto con successo -> Generato:<< noise_file << " e "
+            << cut_file << "\n";
+}
+
+//----------------------------------------------
+//--- QUARTA FASE: RICOSTRUZIONE DEI PATTERN ---
+//----------------------------------------------
+std::cout << "\n=== RICOSTRUZIONE DEI PATTERN ===\n";
+
+if (cut_ratio == 0.0f) {
+  std::cout << "A null corruption factor was selected\n";
+} else {
+  for (std::size_t i = start_idx; i < end_idx; ++i) {
+    Hopfield::HopfieldPattern pattern = cut_patterns[i];
+    patternUpdate(pattern, weights);
+
+    std::string recall_from_cut_file =
+        "data/images/reconstructed/reconstructed_cut_" + std::to_string(i)
+        + ".png";
+    pattern.saveToFile(recall_from_cut_file);
   }
-  // FASE C: CORRUZIONE SEQUENZIALE (A CATENA)
-  // caso due funzioni insieme
-  // std::cout << "\n=== GENERAZIONE INPUT CORROTTO IN CATENA ===\n";
-
-  // if (!original_patterns.empty()) {
-  //   const Hopfield::HopfieldPattern& pattern_pulito = original_patterns[0];
-
-  //  // PASSAGGIO 1: Partiamo dall'immagine PULITA e aggiungiamo il 10% di
-  //  rumore float noise_rate = 0.10f; Hopfield::HopfieldPattern
-  //  pattern_con_rumore =
-  //      pattern_pulito.corruptNoise(noise_rate);
-
-  //  pattern_con_rumore.saveToFile("step1_solo_rumore.png");
-  //  std::cout << "[1] Applicato 10% di rumore -> salvato in "
-  //               "'step1_solo_rumore.png'\n";
-
-  //  // PASSAGGIO 2: Partiamo dall'immagine GIA' RUMOROSA e le applichiamo il
-  //  30%
-  //  // di taglio
-  //  float cut_ratio = 0.30f;
-  //  Hopfield::HopfieldPattern pattern_doppio_danno =
-  //      pattern_con_rumore.corruptSystematic(cut_ratio);
-
-  //  pattern_doppio_danno.saveToFile("step2_rumore_e_taglio.png");
-  //  std::cout << "[2] Applicato 30% di taglio sopra l'immagine rumorosa -> "
-  //               "salvato in 'step2_rumore_e_taglio.png'\n";
-  //}
-
-  //----------------------------------------------
-  //--- QUARTA FASE: RICOSTRUZIONE DEI PATTERN ---
-  //----------------------------------------------
-  std::cout << "\n=== RICOSTRUZIONE DEI PATTERN ===\n";
 
   // 1. Ricostruzione da rumore
   if (noise_rate == 0.0f) {
@@ -309,6 +299,9 @@ int main()
 
     showResults(noise_file, rec_file);
   }
+  */
   std::cout << "\n=== ESECUZIONE COMPLETATA CON SUCCESSO ===\n";
+
   return 0;
+}
 }
