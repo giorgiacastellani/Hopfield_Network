@@ -17,13 +17,9 @@ double calculateEnergy(const HopfieldPattern& pattern,
   // P: numero di pattern presentati ... serve solo in fase di addestramento
   // weights deve necessariamente essere NxN perché rappresenta le connessioni
 
-  if (N == 0 || weights.empty() || weights.size() != N
-      || weights[0].size() != N) {
-    std::cout << "La matrice dei pesi deve essere quadrata e la sua dimensione "
-                 "deve coincidere con N! \n";
-    return 0.0;
-  }
-
+  if (N == 0 || weights.empty() || weights.size() != N || weights[0].size() != N) {
+    throw std::invalid_argument("Error: Weight matrix must be square and match pattern size N!");
+}
   double energy = 0.0;
 
   for (std::size_t i = 0; i < N; ++i) {
@@ -36,30 +32,26 @@ double calculateEnergy(const HopfieldPattern& pattern,
 }
 
 void patternUpdate(Hopfield::HopfieldPattern& pattern,
-                   std::vector<std::vector<double>>& weights)
+                   const std::vector<std::vector<double>>& weights)
 {
   std::size_t N = pattern.getSize();
 
   if (weights.empty() || weights.size() != N) {
-    throw std::invalid_argument("Errore: la matrice dei pesi non e' valida!");
+    throw std::invalid_argument("Error: Invalid weight matrix!");
   }
 
-  bool converged = false;
-
+  bool converged        = false;
+  std::size_t iteration = 0;
+  // energia iniziale del pattern corrotto
   double current_energy = calculateEnergy(pattern, weights);
-  std::cout << "Energia associata al pattern corrotto: " << current_energy
-            << "\n";
+  std::cout << " [Iteration 0] Energy associated with corrupted pattern:"
+            << current_energy << "\n";
 
   while (!converged) {
-    converged = true; // assumiamo che la rete sia stabile al principio di ogni
-                      // iterazione
+    converged = true;
+    ++iteration;
 
     for (size_t i = 0; i < N; ++i) {
-      if (weights[i].size() != N) {
-        throw std::invalid_argument(
-            "Errore: la matrice dei pesi non è quadrata!");
-      }
-
       double sum = 0.0;
 
       // Somma pesata: W_ij * s_j
@@ -68,12 +60,7 @@ void patternUpdate(Hopfield::HopfieldPattern& pattern,
       }
 
       // Calcolo del nuovo stato
-      int new_state = 0;
-      if (sum >= 0.0) {
-        new_state = 1;
-      } else {
-        new_state = -1;
-      }
+      int new_state = (sum >= 0.0) ? 1 : -1;
 
       // Se il neurone cambia stato, aggiorniamo e continuiamo il while
       if (new_state != pattern[i]) {
@@ -82,9 +69,11 @@ void patternUpdate(Hopfield::HopfieldPattern& pattern,
       }
     }
 
-    double new_energy = calculateEnergy(pattern, weights);
-    std::cout << "Energia associata al pattern ricostruito: " << new_energy
-              << "\n";
-  }
+   // Calcolo e monitoraggio dell'energia all'iterazione corrente E(t)
+        current_energy = calculateEnergy(pattern, weights);
+        std::cout << "[Iterazion " << iteration << "] Energy: " << current_energy << "\n";
+    }
+
+    std::cout << "-> Convergence reached in " << iteration << " iterations.\n";
 }
 } // namespace Hopfield

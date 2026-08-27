@@ -37,7 +37,7 @@ find_package(SFML 2.6 COMPONENTS graphics REQUIRED)
 
 # dichiara un eseguibile chiamato "progetto", prodotto a partire dai file sorgente indicati
 # sostituire "progetto" con il nome del proprio eseguibile e i file sorgente con i propri (con nomi sensati!)
-add_executable(HopfieldNetwork src/main.cpp src/acquisition.cpp src/training.cpp src/recall.cpp)
+add_executable(HopfieldNetwork src/main.cpp src/acquisition.cpp src/training.cpp src/recall.cpp src/display.cpp)
 # nel caso si usi SFML. analogamente per eventuali altre librerie
 target_link_libraries(HopfieldNetwork PRIVATE sfml-graphics)
 
@@ -48,7 +48,7 @@ target_link_libraries(HopfieldNetwork PRIVATE sfml-graphics)
 if (BUILD_TESTING)
 
   # aggiungi l'eseguibile progetto.t
-  add_executable(HopfieldNetwork.t src/acquisition.cpp src/training.cpp src/recall.cpp tests/test.cpp)
+  add_executable(HopfieldNetwork.t src/acquisition.cpp src/training.cpp src/recall.cpp src/display.cpp tests/test.cpp)
 
   target_link_libraries(HopfieldNetwork.t PRIVATE sfml-graphics)
 

@@ -33,8 +33,10 @@ class HopfieldPattern
 
   // usato nei test di recall
   HopfieldPattern(const std::vector<int>& data)
-      : data_(data)
-  {}
+    : width_(static_cast<unsigned int>(data.size()))
+    , height_(1)
+    , data_(data)
+{}
 
   // -- METODI DELLA CLASSE --
 

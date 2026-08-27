@@ -13,7 +13,7 @@ void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
 {
   // 1. Controllo dimensione N
   if (pattern.getSize() != pattern_size_) {
-    throw std::invalid_argument("Dimensione del pattern non valida!");
+    throw std::invalid_argument("Ivalid pattern size!");
   }
 
   // 2. Controllo presenza esclusiva di +1 e -1
@@ -21,7 +21,7 @@ void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
   for (std::size_t i = 0; i < pattern.getSize(); ++i) {
     if (pattern[i] != 1 && pattern[i] != -1) {
       throw std::invalid_argument(
-          "Il pattern contiene valori diversi da +1 e -1!");
+          "Pattern contains values other than +1 and -1!");
     }
   }
 
@@ -66,7 +66,7 @@ std::vector<std::vector<double>> NetworkTrainer::train()
   // Verifica che ci sia almeno un pattern caricato
   if (patterns_.empty()) {
     throw std::invalid_argument(
-        "Impossibile addestrare: il dataset di pattern e' vuoto!");
+        "Cannot train: pattern dataset is empty!");
   }
 
   std::size_t N = pattern_size_;
@@ -76,29 +76,26 @@ std::vector<std::vector<double>> NetworkTrainer::train()
   std::vector<std::vector<double>> weights(N, std::vector<double>(N, 0.0));
 
   // Calcolo della Regola di Hebb con sintassi a due indici [i][j]
+  // Sfruttiamo la simmetria W_ij = W_ji: calcoliamo solo il triangolo superiore (j > i)
   for (std::size_t i = 0; i < N; ++i) {
-    for (std::size_t j = 0; j < N; ++j) {
-      if (i == j) {
-        // Diagonale nulla (nessuna autoconnessione)
-        weights[i][j] = 0.0;
-      } else {
-        double sum = 0.0;
+    for (std::size_t j = i + 1; j < N; ++j) {
+      double sum = 0.0;
 
-        // Somma del prodotto dei neuroni su tutti i P pattern
-        for (std::size_t mu = 0; mu < P; ++mu) {
-          // patterns_[mu][i] accede al neurone i-esimo del pattern mu
-          sum += patterns_[mu][i] * patterns_[mu][j];
-        }
-
-        // Normalizzazione dividendo per N
-        weights[i][j] = sum / static_cast<double>(N);
+      // Somma del prodotto dei neuroni su tutti i P pattern
+      for (std::size_t mu = 0; mu < P; ++mu) {
+        sum += patterns_[mu][i] * patterns_[mu][j];
       }
+
+      double weight_val = sum / static_cast<double>(N);
+
+      // Assegnazione simmetrica (dimezza i tempi di calcolo)
+      weights[i][j] = weight_val;
+      weights[j][i] = weight_val;
     }
   }
 
   return weights;
 }
-
 bool NetworkTrainer::saveWeightsToFile(
     const std::filesystem::path& filepath,
     const std::vector<std::vector<double>>& weights) const
@@ -133,7 +130,7 @@ std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
 {
   std::ifstream file(filepath);
   if (!file.is_open()) {
-    throw std::runtime_error("Errore: impossibile aprire il file dei pesi!");
+    throw std::runtime_error("Error: Unable to open weights file!");
   }
 
   std::size_t N = 0;
@@ -141,7 +138,7 @@ std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
 
   // Controllo di sicurezza: verifica che N nel file coincida con la dimensione del pattern
   if (N != pattern_size_) {
-    throw std::runtime_error("Errore: la dimensione N nel file non coincide con la rete!");
+    throw std::runtime_error("Error: N dimension in file does not match network size!");
   }
 
   // Alloca lo spazio NxN senza perdere tempo a riempirlo prima di zeri

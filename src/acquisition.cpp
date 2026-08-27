@@ -1,5 +1,5 @@
 #include "../include/acquisition.hpp"
-#include <cstdlib> // Serve per std::rand()
+#include <random>
 
 namespace Hopfield {
 
@@ -229,18 +229,18 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
       * noiseRate); // calcolo il numero di pixel da //invertire e faccio una
                     // conversione esplicita perchè nel processo ho usato anche
                     // dei float ma voglio che siano di //tipo size_t
+// Motore casuale e distribuzione uniforme (secondo la libreria <random> del corso)
+  static std::default_random_engine eng{std::random_device{}()};
+  std::uniform_int_distribution<std::size_t> dist(0, total_pixels - 1);
 
-  // 3. Generiamo indici casuali dei pixel da invertire e li invertiamo,
-  // moltiplicando per -1
+  // Generazione degli indici casuali ed inversione dei pixel
   for (std::size_t i = 0; i < num_flips; ++i) {
-    // Genera un numero casuale e lo limita agli indici dell'immagine
-    std::size_t pixel_index =
-        static_cast<std::size_t>(std::rand()) % total_pixels;
+    std::size_t pixel_index = dist(eng);
     corrupted[pixel_index] *= -1;
   }
 
   return corrupted;
-}  
+}
 
 // std::rand() % total_pixels: genera un numero casuale e lo limita tra 0 e
 // il n di pixel meno 1.Il valore

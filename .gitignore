@@ -16,4 +16,6 @@ weights.txt
 # Traccia interamente la cartella delle immagini originali (raw)
 !data/images/raw/
 !data/images/raw/*
+
+build/
  

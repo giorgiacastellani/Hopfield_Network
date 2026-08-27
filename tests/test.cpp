@@ -42,7 +42,7 @@ TEST_CASE("'HopfieldPattern' constructor and quick methods")
         break;
       }
     }
-    CHECK(tutti_inattivi == true);
+    CHECK(tutti_inattivi);
   }
 
   SUBCASE("Access operator []")
@@ -344,14 +344,14 @@ TEST_CASE("Pattern corruption - edge cases")
   Hopfield::HopfieldPattern original(2, 2, data);
 
   // Rumore nullo o negativo (0%) non modifica l'immagine"
- /* SUBCASE("Zero or negative noise rate")
+  SUBCASE("Zero or negative noise rate")
   {
     Hopfield::HopfieldPattern corrupted = original.corruptNoise(0.0f);
     CHECK(corrupted.getSize() == 4);
     for (std::size_t i = 0; i < corrupted.getSize(); ++i) {
       CHECK(corrupted[i] == original[i]);
     }
-  } */
+  } 
 
   // Taglio nullo o negativo (0%) non modifica l'immagine"
   SUBCASE("Zero or negative systematic cut")
@@ -506,13 +506,9 @@ TEST_CASE("'NetworkTrainer' state and weight matrix computation")
     CHECK(W[0][1] == 0.0);
 
     // W[1][2] = ( (-1)*(1) + (1)*(-1) ) / 3 = -2 / 3 = -0.6666...
-    CHECK(W[1][2]
-          == doctest::Approx(-0.666666).epsilon(
-              0.001)); // chiesto a gemini la sintassi, verifica che il avlore
-                       // sia quello con una tolleranza di epsilon
-  }
+    CHECK(W[1][2] == doctest::Approx(-2.0 / 3.0));
 }
-
+}
 TEST_CASE("Weight matrix file persistence")
 {
   SUBCASE("Saving and reading output file")
@@ -520,8 +516,8 @@ TEST_CASE("Weight matrix file persistence")
     NetworkTrainer trainer(
         2); // Si crea una rete di dimensione $N = 2$, si inserisce un pattern
             // semplice e si calcola la matrice $W$
-    NetworkTrainer trainer1(2);
-    NetworkTrainer trainer2(2);
+   
+    
     HopfieldPattern p1(2, 1, {1, -1});
     trainer.addPattern(p1);
 
@@ -558,7 +554,62 @@ TEST_CASE("Weight matrix file persistence")
     std::filesystem::remove(test_filepath);
   }
 }
+TEST_CASE("NetworkTrainer - loadWeightsFromFile") {
+  const std::size_t network_size = 2;
+  Hopfield::NetworkTrainer trainer(network_size);
 
+  SUBCASE("Correct reading from valid file") {
+    const std::filesystem::path temp_file = "temp_valid_weights.txt";
+
+    // Creazione rapida del file di test
+    {
+      std::ofstream stream(temp_file);
+      stream << "2\n0.0 0.5\n0.5 0.0\n";
+    }
+
+    const auto loaded_weights = trainer.loadWeightsFromFile(temp_file);
+    const std::vector<std::vector<double>> expected_weights = {{0.0, 0.5}, {0.5, 0.0}};
+
+    // Confronto diretto tra vettori 2D (std::vector gestisce l'uguaglianza nativamente)
+    CHECK(loaded_weights == expected_weights);
+
+    std::filesystem::remove(temp_file);
+  }
+
+  SUBCASE("Non-existent file - Handles opening error") {
+    const std::filesystem::path invalid_path = "non_existent_file.txt";
+    CHECK_THROWS_AS(trainer.loadWeightsFromFile(invalid_path), std::runtime_error);
+  }
+
+  SUBCASE("Size mismatch - Incompatible N dimension") {
+    const std::filesystem::path temp_file = "temp_mismatch_weights.txt";
+    {
+      std::ofstream stream(temp_file);
+      stream << "3\n0.0 0.0 0.0\n0.0 0.0 0.0\n0.0 0.0 0.0\n";
+    }
+
+    CHECK_THROWS_AS(trainer.loadWeightsFromFile(temp_file), std::runtime_error);
+
+    std::filesystem::remove(temp_file);
+  }
+
+ SUBCASE("Round-Trip Test - Save and Load Integration") {
+    // Inizializzazione diretta del pattern con i valori {1, -1}
+    Hopfield::HopfieldPattern sample_pattern({1, -1});
+    trainer.addPattern(sample_pattern);
+
+    const auto original_weights = trainer.train();
+    const std::filesystem::path temp_file = "temp_roundtrip_weights.txt";
+
+    REQUIRE(trainer.saveWeightsToFile(temp_file, original_weights));
+    const auto loaded_weights = trainer.loadWeightsFromFile(temp_file);
+
+    // Verifico che la matrice ricaricata sia identica a quella generata
+    CHECK(loaded_weights == original_weights);
+
+    std::filesystem::remove(temp_file);
+  }
+}
 //---------------------------
 //--- RECALL MODULE TESTS ---
 //---------------------------
@@ -610,7 +661,7 @@ TEST_CASE("calculateEnergy method")
     CHECK(reconstructed_pattern_systematic == original_pattern);
   }
 
-  SUBCASE("Simmetry check")
+  SUBCASE("Symmetry check")
   {
     std::vector<int> data_ = {1, -1, 1, -1, 1, 1, 1, 1, -1, -1}; // N=10
     Hopfield::HopfieldPattern original_pattern(data_);
@@ -645,10 +696,11 @@ TEST_CASE("calculateEnergy method")
 
     // Matrice dei pesi vuota
     std::vector<std::vector<double>> empty_weights;
-
-    CHECK(Hopfield::calculateEnergy(pattern, wrong_size_weights) == 0.0);
-    CHECK(Hopfield::calculateEnergy(pattern, empty_weights) == 0.0);
+    CHECK_THROWS_AS(Hopfield::calculateEnergy(pattern, wrong_size_weights), std::invalid_argument);
+    CHECK_THROWS_AS(Hopfield::calculateEnergy(pattern, empty_weights), std::invalid_argument);
   }
+
+    
 }
 
 TEST_CASE("patternUpdate method")
