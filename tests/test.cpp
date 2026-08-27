@@ -366,12 +366,12 @@ TEST_CASE("Pattern corruption - edge cases")
   SUBCASE("Empty pattern corruption handling")
   {
     Hopfield::HopfieldPattern empty_pattern;
-   /* Hopfield::HopfieldPattern corrupted_noise =
-        empty_pattern.corruptNoise(0.5f); */
+    Hopfield::HopfieldPattern corrupted_noise =
+        empty_pattern.corruptNoise(0.5f); 
     Hopfield::HopfieldPattern corrupted_cut =
         empty_pattern.corruptSystematic(0.5f);
 
-    /*CHECK(corrupted_noise.getSize() == 0);*/
+    CHECK(corrupted_noise.getSize() == 0);
     CHECK(corrupted_cut.getSize() == 0);
   }
 }
