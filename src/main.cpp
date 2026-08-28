@@ -21,10 +21,10 @@ int main()
   std::filesystem::create_directories("data/images/reconstructed");
 
   // Configurazione Parametri
-  unsigned int targetWidth  = 100;
-  unsigned int targetHeight = 100;
+  unsigned int targetWidth  = 50;
+  unsigned int targetHeight = 50;
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
-  std::size_t P             = 3; // numero di immagini da caricare
+  std::size_t P             = 4; // numero di immagini da caricare
 
   float noise_rate = 0.30f;
   float cut_ratio  = 0.30f;
