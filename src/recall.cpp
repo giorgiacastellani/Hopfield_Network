@@ -39,7 +39,11 @@ void patternUpdate(Hopfield::HopfieldPattern& pattern,
   if (weights.empty() || weights.size() != N) {
     throw std::invalid_argument("Error: Invalid weight matrix!");
   }
-
+for (const auto& row : weights) {
+    if (row.size() != N) {
+      throw std::invalid_argument("Error: Weight matrix is not square!");
+    }
+  }
   bool converged        = false;
   std::size_t iteration = 0;
   // energia iniziale del pattern corrotto
@@ -71,7 +75,7 @@ void patternUpdate(Hopfield::HopfieldPattern& pattern,
 
    // Calcolo e monitoraggio dell'energia all'iterazione corrente E(t)
         current_energy = calculateEnergy(pattern, weights);
-        std::cout << "[Iterazion " << iteration << "] Energy: " << current_energy << "\n";
+        std::cout << "[Iteration " << iteration << "] Energy: " << current_energy << "\n";
     }
 
     std::cout << "-> Convergence reached in " << iteration << " iterations.\n";

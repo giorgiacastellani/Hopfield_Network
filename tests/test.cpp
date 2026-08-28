@@ -8,7 +8,7 @@
 
 // https://github.com/doctest/doctest
 
-using namespace Hopfield;
+
 
 // -------------------------------------------
 // --- TEST RELATIVI AL FILE 'ACQUISITION' ---
@@ -18,7 +18,7 @@ TEST_CASE("'HopfieldPattern' constructor and quick methods")
 {
   SUBCASE("Default constructor")
   {
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
     CHECK(pattern.getWidth() == 0);
     CHECK(pattern.getHeight() == 0);
     CHECK(pattern.getSize() == 0);
@@ -28,7 +28,7 @@ TEST_CASE("'HopfieldPattern' constructor and quick methods")
   {
     unsigned int w = 3;
     unsigned int h = 2;
-    HopfieldPattern pattern(w, h);
+    Hopfield::HopfieldPattern pattern(w, h);
 
     CHECK(pattern.getWidth() == w);
     CHECK(pattern.getHeight() == h);
@@ -47,7 +47,7 @@ TEST_CASE("'HopfieldPattern' constructor and quick methods")
 
   SUBCASE("Access operator []")
   {
-    HopfieldPattern pattern(2, 2); // 4 neuroni
+    Hopfield::HopfieldPattern pattern(2, 2); // 4 neuroni
 
     // Modifica tramite operator[] non-const
     pattern[0] = 1;
@@ -86,7 +86,7 @@ TEST_CASE("Binarization method")
     img.setPixel(0, 0, sf::Color::White);
     img.setPixel(1, 0, sf::Color::Black);
 
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
     pattern.binarize(img);
 
     CHECK(pattern.getWidth() == 2);
@@ -106,7 +106,7 @@ TEST_CASE("Binarization method")
     img.setPixel(0, 0, sf::Color(127, 127, 127));
     img.setPixel(1, 0, sf::Color(126, 126, 126));
 
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
     pattern.binarize(img, 127.0f);
 
     CHECK(pattern[0] == 1);
@@ -120,7 +120,7 @@ TEST_CASE("Binarization method")
 
     img.setPixel(0, 0, sf::Color(180, 180, 180));
 
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
 
     // Con soglia 127.0f -> deve essere +1
     pattern.binarize(img, 127.0f);
@@ -145,7 +145,7 @@ TEST_CASE("Binarization method")
     img.setPixel(0, 1, sf::Color::Black);
     img.setPixel(1, 1, sf::Color::White);
 
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
     pattern.binarize(img, 127.0f);
 
     CHECK(pattern[0] == 1);
@@ -159,12 +159,12 @@ TEST_CASE("Bilinear interpolation method")
 {
   SUBCASE("Empty Source Image")
   {
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
 
     // Se l'immagine sorgente è vuota (0x0), anche richiedendo un target 20x20
     // la funzione deve fallire in sicurezza e restituire un pattern vuoto (0x0)
     sf::Image emptyImage;
-    HopfieldPattern emptyImagePattern = pattern.interpolate(emptyImage, 20, 20);
+    Hopfield::HopfieldPattern emptyImagePattern = pattern.interpolate(emptyImage, 20, 20);
 
     CHECK(emptyImagePattern.getWidth() == 0);
     CHECK(emptyImagePattern.getHeight() == 0);
@@ -173,19 +173,19 @@ TEST_CASE("Bilinear interpolation method")
 
   SUBCASE("Zero target dimensions")
   {
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
 
     sf::Image validImage;
     validImage.create(50, 50, sf::Color::White);
 
     // 1. Larghezza target pari a 0 -> Ritorna pattern vuoto (0x0)
-    HopfieldPattern zeroWidthPattern = pattern.interpolate(validImage, 0, 20);
+    Hopfield::HopfieldPattern zeroWidthPattern = pattern.interpolate(validImage, 0, 20);
     CHECK(zeroWidthPattern.getWidth() == 0);
     CHECK(zeroWidthPattern.getHeight() == 0);
     CHECK(zeroWidthPattern.getSize() == 0);
 
     // 2. Altezza target pari a 0 -> Ritorna pattern vuoto (0x0)
-    HopfieldPattern zeroHeightPattern = pattern.interpolate(validImage, 20, 0);
+    Hopfield::HopfieldPattern zeroHeightPattern = pattern.interpolate(validImage, 20, 0);
     CHECK(zeroHeightPattern.getWidth() == 0);
     CHECK(zeroHeightPattern.getHeight() == 0);
     CHECK(zeroHeightPattern.getSize() == 0);
@@ -196,8 +196,8 @@ TEST_CASE("Bilinear interpolation method")
     sf::Image sourceImage;
     sourceImage.create(137, 89, sf::Color::Red);
 
-    HopfieldPattern pattern;
-    HopfieldPattern resizedPattern = pattern.interpolate(sourceImage, 20, 20);
+    Hopfield::HopfieldPattern pattern;
+    Hopfield::HopfieldPattern resizedPattern = pattern.interpolate(sourceImage, 20, 20);
 
     CHECK(resizedPattern.getWidth() == 20);
     CHECK(resizedPattern.getHeight() == 20);
@@ -210,9 +210,9 @@ TEST_CASE("Bilinear interpolation method")
     whiteImage.create(100, 100, sf::Color::White);
     blackImage.create(100, 100, sf::Color::Black);
 
-    HopfieldPattern pattern;
-    HopfieldPattern whitePattern = pattern.interpolate(whiteImage, 10, 10);
-    HopfieldPattern blackPattern = pattern.interpolate(blackImage, 10, 10);
+    Hopfield::HopfieldPattern pattern;
+    Hopfield::HopfieldPattern whitePattern = pattern.interpolate(whiteImage, 10, 10);
+    Hopfield::HopfieldPattern blackPattern = pattern.interpolate(blackImage, 10, 10);
 
     // 1. Immagine tutta bianca -> Ogni singolo neurone deve essere +1
     for (std::size_t i = 0; i < whitePattern.getSize(); ++i) {
@@ -237,8 +237,8 @@ TEST_CASE("Bilinear interpolation method")
       }
     }
 
-    HopfieldPattern pattern;
-    HopfieldPattern scaledPattern = pattern.interpolate(splitImage, 10, 10);
+    Hopfield::HopfieldPattern pattern;
+    Hopfield::HopfieldPattern scaledPattern = pattern.interpolate(splitImage, 10, 10);
 
     // 2. Controllo metà superiore (primi 50 neuroni -> indici da 0 a 49):
     // devono essere +1
@@ -259,9 +259,9 @@ TEST_CASE("Bilinear interpolation method")
     sf::Image srcImage;
     srcImage.create(200, 100, sf::Color::White);
 
-    HopfieldPattern pattern;
+    Hopfield::HopfieldPattern pattern;
     // Ridimensioniamo a una griglia rettangolare di 20x5 neuroni
-    HopfieldPattern resized = pattern.interpolate(srcImage, 20, 5);
+    Hopfield::HopfieldPattern resized = pattern.interpolate(srcImage, 20, 5);
 
     // 2. Verifica dei getter delle dimensioni
     CHECK(resized.getWidth() == 20);
@@ -279,9 +279,9 @@ TEST_CASE("saveToFile method")
 {
   SUBCASE("Empty image")
   {
-    HopfieldPattern pattern1(0, 5, {}); // data_ è vuoto necessariamente
-    HopfieldPattern pattern2(5, 0, {}); // data_ è vuoto necessariamente
-    HopfieldPattern
+    Hopfield::HopfieldPattern pattern1(0, 5, {}); // data_ è vuoto necessariamente
+    Hopfield::HopfieldPattern pattern2(5, 0, {}); // data_ è vuoto necessariamente
+    Hopfield::HopfieldPattern
         pattern3; // width_ = 0, height_ = 0, data_ è vuoto (default)
 
     CHECK(pattern1.saveToFile("out1.png") == false);
@@ -292,7 +292,7 @@ TEST_CASE("saveToFile method")
   SUBCASE("Exported image dimensions")
   {
     // creo un oggetto HopfieldPattern con i parametri che voglio io;
-    HopfieldPattern pattern(2, 1, {1, 1});
+    Hopfield::HopfieldPattern pattern(2, 1, {1, 1});
 
     // salvo l'oggetto su un percorso e controllo che il salvataggio sia
     // avvenuto correttamente, non dovrebbe essere fermato da nessuno dei 3
@@ -312,7 +312,7 @@ TEST_CASE("saveToFile method")
 
   SUBCASE("Invalid data values rejection")
   {
-    HopfieldPattern pattern(2, 2, {1, 1, -1, 3});
+    Hopfield::HopfieldPattern pattern(2, 2, {1, 1, -1, 3});
 
     CHECK(pattern.saveToFile("out.png") == false); // per via della presenza di
                                                    // 3
@@ -321,7 +321,7 @@ TEST_CASE("saveToFile method")
   SUBCASE("Pixel color mapping correctness")
   {
     // Pattern 2x1: primo valore 1 (Bianco), secondo valore -1 (Nero)
-    HopfieldPattern pattern(2, 1, {1, -1});
+    Hopfield::HopfieldPattern pattern(2, 1, {1, -1});
 
     REQUIRE(pattern.saveToFile("test_colors.png"));
 
@@ -429,7 +429,7 @@ TEST_CASE("'NetworkTrainer' state and weight matrix computation")
 {
   SUBCASE("Initial state and getters")
   {
-    NetworkTrainer trainer(9); // 9 neuroni
+    Hopfield::NetworkTrainer trainer(9); // 9 neuroni
     CHECK(trainer.getPatternSize() == 9);
     CHECK(trainer.getPatternCount()
           == 0); // assicura che l'oggetto appena creato non abbia ancora nessun
@@ -439,24 +439,24 @@ TEST_CASE("'NetworkTrainer' state and weight matrix computation")
 
   SUBCASE("Pattern validation")
   {
-    NetworkTrainer trainer(3);
+    Hopfield::NetworkTrainer trainer(3);
 
     // Valid pattern (N=3, values must be +1 or -1)
-    HopfieldPattern p_valid(
+    Hopfield::HopfieldPattern p_valid(
         3, 1, {1, -1, 1}); // Height, weight e il valore dei tre pixel
     trainer.addPattern(p_valid);
     CHECK(trainer.getPatternCount() == 1);
     CHECK(trainer.empty() == false);
 
     // Wrong pattern size (N=4 )
-    HopfieldPattern p_wrong_size(4, 1, {1, -1, 1, -1});
+    Hopfield::HopfieldPattern p_wrong_size(4, 1, {1, -1, 1, -1});
     CHECK_THROWS(trainer.addPattern(
         p_wrong_size)); // CAPIRE SE USARE QUESTO O CHECK THROWS WITH, CON ANCHE
                         // IL MESSAGGIO ANNESSO
     CHECK(trainer.getPatternCount() == 1); // Count should not increase
 
     // 3. Invalid pattern values
-    HopfieldPattern p_invalid_val(3, 1, {1, 0, -1});
+    Hopfield::HopfieldPattern p_invalid_val(3, 1, {1, 0, -1});
     CHECK_THROWS(trainer.addPattern(p_invalid_val));
     CHECK(trainer.getPatternCount() == 1);
     // Count should not increase
@@ -464,7 +464,7 @@ TEST_CASE("'NetworkTrainer' state and weight matrix computation")
 
   SUBCASE("Exception on training empty dataset")
   {
-    NetworkTrainer trainer(4);
+    Hopfield::NetworkTrainer trainer(4);
 
     // Chiamando train() with no patterns must throw std::invalid_argument
     REQUIRE_THROWS_AS(
@@ -476,11 +476,11 @@ TEST_CASE("'NetworkTrainer' state and weight matrix computation")
   SUBCASE("Weight matrix calculation (Hebb's rule)")
   {
     // Create a trainer for pattern size N = 3
-    NetworkTrainer trainer(3);
+    Hopfield::NetworkTrainer trainer(3);
 
     // i due pattern
-    HopfieldPattern p1(3, 1, {1, -1, 1});
-    HopfieldPattern p2(3, 1, {1, 1, -1});
+    Hopfield::HopfieldPattern p1(3, 1, {1, -1, 1});
+    Hopfield::HopfieldPattern p2(3, 1, {1, 1, -1});
 
     trainer.addPattern(p1);
     trainer.addPattern(p2);
@@ -513,12 +513,12 @@ TEST_CASE("Weight matrix file persistence")
 {
   SUBCASE("Saving and reading output file")
   {
-    NetworkTrainer trainer(
+    Hopfield::NetworkTrainer trainer(
         2); // Si crea una rete di dimensione $N = 2$, si inserisce un pattern
             // semplice e si calcola la matrice $W$
    
     
-    HopfieldPattern p1(2, 1, {1, -1});
+    Hopfield::HopfieldPattern p1(2, 1, {1, -1});
     trainer.addPattern(p1);
 
     auto W                              = trainer.train();
@@ -595,7 +595,7 @@ TEST_CASE("NetworkTrainer - loadWeightsFromFile") {
 
  SUBCASE("Round-Trip Test - Save and Load Integration") {
     // Inizializzazione diretta del pattern con i valori {1, -1}
-    Hopfield::HopfieldPattern sample_pattern({1, -1});
+    Hopfield::HopfieldPattern sample_pattern(std::vector<int>{1, -1});
     trainer.addPattern(sample_pattern);
 
     const auto original_weights = trainer.train();
@@ -619,7 +619,7 @@ TEST_CASE("calculateEnergy method")
   SUBCASE("Energy values: corrupted pattern vs reconstructed pattern")
   {
     std::vector<int> data_ = {1, -1, 1, -1, 1, 1, 1, 1, -1, -1}; // N=10
-    HopfieldPattern original_pattern(data_);
+    Hopfield::HopfieldPattern original_pattern(data_);
 
     // inizializzazione e addestramento del trainer
     Hopfield::NetworkTrainer trainer(data_.size());
@@ -627,16 +627,16 @@ TEST_CASE("calculateEnergy method")
     std::vector<std::vector<double>> weights = trainer.train();
 
     // corruzione del pattern
-    HopfieldPattern corrupted_pattern_noise =
+    Hopfield::HopfieldPattern corrupted_pattern_noise =
         original_pattern.corruptNoise(0.2f);
-    HopfieldPattern corrupted_pattern_systematic =
+    Hopfield::HopfieldPattern corrupted_pattern_systematic =
         original_pattern.corruptSystematic(0.2f);
 
     // calcolo energia del pattern corrotto
     double energy_corrupted_noise =
-        calculateEnergy(corrupted_pattern_noise, weights);
+        Hopfield::calculateEnergy(corrupted_pattern_noise, weights);
     double energy_corrupted_systematic =
-        calculateEnergy(corrupted_pattern_systematic, weights);
+        Hopfield::calculateEnergy(corrupted_pattern_systematic, weights);
 
     // ricostruzione tramite patternUpdate
     Hopfield::HopfieldPattern reconstructed_pattern_noise =
@@ -707,7 +707,7 @@ TEST_CASE("patternUpdate method")
 {
   SUBCASE("Invalid argument: empty weight matrix")
   {
-    Hopfield::HopfieldPattern pattern({1, -1, 1});
+    Hopfield::HopfieldPattern pattern(std::vector<int>{1, -1, 1});
     std::vector<std::vector<double>> empty_weights;
 
     CHECK_THROWS_AS(Hopfield::patternUpdate(pattern, empty_weights),
@@ -716,7 +716,7 @@ TEST_CASE("patternUpdate method")
 
   SUBCASE("Invalid argument: weights' size does not match pattern size")
   {
-    Hopfield::HopfieldPattern pattern({1, -1, 1});
+    Hopfield::HopfieldPattern pattern(std::vector<int>{1, -1, 1});
     std::vector<std::vector<double>> wrong_size_weights(
         2, std::vector<double>(2, 0.0)); // 2x2
 
@@ -726,13 +726,14 @@ TEST_CASE("patternUpdate method")
 
   SUBCASE("Invalid argument: weights matrix is not square")
   {
-    Hopfield::HopfieldPattern pattern({1, -1, 1});
+    Hopfield::HopfieldPattern pattern(std::vector<int>{1, -1, 1});
     std::vector<std::vector<double>> non_square_weights = {
         {0.0, 1.0, -1.0}, {1.0, 0.0}, {-1.0, 1.0, 0.0}};
 
     CHECK_THROWS_AS(Hopfield::patternUpdate(pattern, non_square_weights),
                     std::invalid_argument);
   }
+
 
   SUBCASE("Stable pattern")
   {
@@ -747,16 +748,19 @@ TEST_CASE("patternUpdate method")
   }
 
   SUBCASE("Corrupted pattern reconstructs correctly")
-  {
-    // Matrice per memorizzare i pattern [1, 1] e [-1, -1]
-    std::vector<std::vector<double>> weights = {{0.0, 1.0}, {1.0, 0.0}};
+{
+  // Pattern originale memorizzato su N = 4
+  Hopfield::HopfieldPattern original_pattern(std::vector<int>{1, 1, 1, 1});
+  Hopfield::NetworkTrainer trainer(4);
+  trainer.addPattern(original_pattern);
+  std::vector<std::vector<double>> weights = trainer.train();
 
-    // Pattern corrotto [1, -1]
-    Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{1, -1});
-    Hopfield::HopfieldPattern expected_pattern(std::vector<int>{1, 1});
+  // Pattern corrotto con 1 solo bit errato (maggioranza 3 su 4 intatta)
+  Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{1, 1, 1, -1});
+  Hopfield::HopfieldPattern expected_pattern(std::vector<int>{1, 1, 1, 1});
 
-    Hopfield::patternUpdate(corrupted_pattern, weights);
+  Hopfield::patternUpdate(corrupted_pattern, weights);
 
-    CHECK(corrupted_pattern == expected_pattern);
-  }
+  CHECK(corrupted_pattern == expected_pattern);
+}
 }
