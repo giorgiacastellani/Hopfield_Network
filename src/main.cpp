@@ -24,7 +24,7 @@ int main()
   unsigned int targetWidth  = 100;
   unsigned int targetHeight = 100;
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
-  std::size_t P             = 4; // numero di immagini da caricare
+  std::size_t P             = 3; // numero di immagini da caricare
 
   float noise_rate = 0.30f;
   float cut_ratio  = 0.30f;
@@ -90,7 +90,7 @@ int main()
                 << "'\n";
     } else {
       std::cerr << "Error saving weight matrix!\n";
-      return EXIT_FAILURE;
+      return 1;
     }
   }
 
@@ -179,5 +179,5 @@ int main()
 
   std::cout << "\n=== ESECUZIONE COMPLETATA CON SUCCESSO ===\n";
 
-  return EXIT_SUCCESS;
+  return 0;
 }

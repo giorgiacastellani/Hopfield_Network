@@ -20,6 +20,8 @@ void showResults(const std::string& path_clean,
   sf::RenderWindow window(
       sf::VideoMode(1200, 400),
       "Hopfield Network - Clean vs Corrupted vs Reconstructed");
+      // --- AGGIUNGI QUESTA RIGA PER EVITARE IL BLOCCO SU WSL ---
+  window.setFramerateLimit(60);
 
   sf::Sprite sprite_clean(tex_clean);
   sf::Sprite sprite1(tex1);
