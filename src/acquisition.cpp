@@ -183,7 +183,8 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
         color = sf::Color::Black;
       } else {
         // gestione del valore non binarizzato (+1 / -1)
-        return false;
+        //return false;
+        color = sf::Color::Red;
       }
 
       image.setPixel(x, y, color);

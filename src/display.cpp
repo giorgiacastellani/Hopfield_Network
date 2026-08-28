@@ -1,6 +1,7 @@
 #include "../include/display.hpp"
 #include <SFML/Graphics.hpp>
 #include <iostream>
+
 namespace Hopfield {
 void showResults(const std::string& path_clean,
                  const std::string& path_corrupted,

@@ -10,9 +10,9 @@
 
 
 
-// -------------------------------------------
-// --- TEST RELATIVI AL FILE 'ACQUISITION' ---
-// -------------------------------------------
+// --------------------------------
+// --- 'ACQUISITION' FILE TESTS ---
+// --------------------------------
 
 TEST_CASE("'HopfieldPattern' constructor and quick methods")
 {

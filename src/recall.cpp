@@ -48,7 +48,7 @@ for (const auto& row : weights) {
   std::size_t iteration = 0;
   // energia iniziale del pattern corrotto
   double current_energy = calculateEnergy(pattern, weights);
-  std::cout << " [Iteration 0] Energy associated with corrupted pattern:"
+  std::cout << "[Iteration 0] Energy associated with corrupted pattern:"
             << current_energy << "\n";
 
   while (!converged) {

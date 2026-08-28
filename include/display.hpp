@@ -15,4 +15,4 @@ void showResults(const std::string& path_clean,
 int getValidInput(int min, int max);
 }
 
-#endif // DISPLAY_HPP
+#endif 

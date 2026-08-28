@@ -3,19 +3,19 @@
 #include "../include/recall.hpp"
 #include "../include/training.hpp"
 #include <SFML/Graphics.hpp>
-#include <cstdlib> //librerie per la casualità
-#include <ctime> //Contiene la funzione std::time(), che serve a leggere l'ora corrente del sistema
 #include <filesystem>
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstdlib>
 
 int main()
 {
-  // inizializzazione del seme casuale
-  std::srand(static_cast<unsigned int>(std::time(nullptr)));
   // forma le sottocartelle (capire se necessario per vedere se le crea
-  // autonomamnete o no)
+  // autonomamente o no)
+
+  std::filesystem::create_directories("data/text");
+  std::filesystem::create_directories("data/images/raw");
   std::filesystem::create_directories("data/images/processed");
   std::filesystem::create_directories("data/images/corrupted");
   std::filesystem::create_directories("data/images/reconstructed");
@@ -24,10 +24,10 @@ int main()
   unsigned int targetWidth  = 100;
   unsigned int targetHeight = 100;
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
-  std::size_t P             = 3; // numero di immagini da caricare
+  std::size_t P             = 4; // numero di immagini da caricare
 
-  float noise_rate = 0.50f;
-  float cut_ratio  = 0.20f;
+  float noise_rate = 0.30f;
+  float cut_ratio  = 0.30f;
 
   Hopfield::NetworkTrainer trainer(N);
   std::vector<Hopfield::HopfieldPattern> original_patterns;
@@ -44,7 +44,7 @@ int main()
 
     if (!original_image.loadFromFile(input_filename)) {
       std::cerr << "Errore: impossibile caricare l'immagine! \n";
-      return 1;
+      return EXIT_FAILURE;
     }
 
     // interpolazione e bilinearizzazione
@@ -72,7 +72,7 @@ int main()
   std::cout << "\n=== HOPFIELD NETWORK TRAINING === \n";
 
   // Percorso del file dove salvare/leggere la matrice dei pesi
-  std::string weights_filepath = "data/weights.txt";
+  std::string weights_filepath = "data/text/weights.txt";
 
   // Matrice 2D dei pesi della rete
   std::vector<std::vector<double>> weights;
@@ -90,14 +90,13 @@ int main()
                 << "'\n";
     } else {
       std::cerr << "Error saving weight matrix!\n";
-      return 1;
+      return EXIT_FAILURE;
     }
   }
 
-  //--------------------------------------------------------------------
-  //--- SELEZIONE DELL'IMMAGINE DA PROCESSARE VIA TERMINALE ---
-  //--------------------------------------------------------------------
-  //--------------------------------------------------------------------
+  //----------------------------------------------------
+  //--- CHOICE THROUGH INPUT OF THE IMAGE TO PROCESS ---
+  //----------------------------------------------------
   int num_images = static_cast<int>(original_patterns.size());
 
   std::cout << "\n=== IMAGE SELECTION FOR RECALL ===\n";
@@ -110,6 +109,7 @@ int main()
   std::size_t start_idx = (choice == -1) ? 0 : static_cast<std::size_t>(choice);
   std::size_t end_idx   = (choice == -1) ? original_patterns.size()
                                          : static_cast<std::size_t>(choice + 1);
+
   //-------------------------------------------------------------------------
   //--- THIRD PHASE: CORRUPTED INPUT GENERATION ---
   //-------------------------------------------------------------------------
@@ -179,5 +179,5 @@ int main()
 
   std::cout << "\n=== ESECUZIONE COMPLETATA CON SUCCESSO ===\n";
 
-  return 0;
+  return EXIT_SUCCESS;
 }

@@ -14,4 +14,5 @@ void patternUpdate(HopfieldPattern& pattern,
                    const std::vector<std::vector<double>>& weights);
 
 } // namespace Hopfield
-#endif
+
+#endif 

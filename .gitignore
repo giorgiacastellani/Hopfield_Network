@@ -2,7 +2,7 @@
 data/images/corrupted/*
 data/images/processed/*
 data/images/reconstructed/*
-data/weights.txt
+data/text/weights.txt
 
 weights.txt
 *.txt
