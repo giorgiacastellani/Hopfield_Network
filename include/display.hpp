@@ -2,7 +2,7 @@
 #define DISPLAY_HPP
 
 #include <string>
-#include <iostream>
+
 
 namespace Hopfield {
 // Funzione per visualizzare la finestra SFML

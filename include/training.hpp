@@ -22,7 +22,7 @@ class NetworkTrainer
   // Costruttore (lo lascio solo nel hpp perché se no lo vede come doppia
   // definizione e dà errore di compilazione)...patterns_ verrà inzializzato
   // come un vettore di dimensione 0
-  NetworkTrainer(std::size_t pattern_size)
+ explicit NetworkTrainer(std::size_t pattern_size)
       : pattern_size_(pattern_size)
   {}
 
@@ -39,10 +39,9 @@ class NetworkTrainer
   std::size_t getPatternSize() const;
 
   bool empty() const;
-  void clear();
+  
 
-  // accesso agli elementi
-  const HopfieldPattern& operator[](std::size_t index) const;
+  
 
   // METODO PRINCIPALE
   // Calcola la matrice dei pesi W come matrice 2D (vettore di vettori N x N)

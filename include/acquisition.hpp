@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 
 #include <filesystem>
-#include <string>
+
 #include <vector>
 
 namespace Hopfield {
@@ -16,8 +16,8 @@ class HopfieldPattern
   std::vector<int> data_;
 
  public:
-  HopfieldPattern()
-  {} // utile o meno? costruttore default
+  HopfieldPattern() = default;
+   // utile o meno? costruttore default
   HopfieldPattern(unsigned int width, unsigned int height)
       : width_(width)
       , height_(height)
@@ -40,9 +40,9 @@ class HopfieldPattern
 
   // -- METODI DELLA CLASSE --
 
-  HopfieldPattern interpolate(const sf::Image& originalImage,
+  static HopfieldPattern interpolate(const sf::Image& originalImage,
                               unsigned int targetWidth,
-                              unsigned int targetHeight) const;
+                              unsigned int targetHeight);
 
   // per ciascun pixel - corrispondente a una componente di data_ - vogliamo
   // estrarre R G B e calcolare g in maniera da confrontarlo con il valore
@@ -72,7 +72,8 @@ class HopfieldPattern
 
   bool operator==(const HopfieldPattern& other) const
   {
-    return data_ == other.data_; // Confronta i vettori dei dati interni
+    return width_ == other.width_ && height_ == other.height_
+    && data_ == other.data_;// Confronta i vettori dei dati interni
   }
 
   // Accesso in scrittura

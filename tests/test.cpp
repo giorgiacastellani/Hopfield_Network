@@ -35,14 +35,14 @@ TEST_CASE("'HopfieldPattern' constructor and quick methods")
     CHECK(pattern.getSize() == 6);
 
     // verifichiamo anche che tutti i neuroni siano inizializzati a -1
-    bool tutti_inattivi = true;
+    bool all_inactive = true;
     for (std::size_t i = 0; i < pattern.getSize(); ++i) {
       if (pattern[i] != -1) {
-        tutti_inattivi = false;
+        all_inactive = false;
         break;
       }
     }
-    CHECK(tutti_inattivi);
+    CHECK(all_inactive);
   }
 
   SUBCASE("Access operator []")
@@ -275,6 +275,39 @@ TEST_CASE("Bilinear interpolation method")
   }
 }
 
+
+TEST_CASE("Interpolation averages the neighbouring pixels")
+{
+  SUBCASE("Horizontal average")
+  {
+    sf::Image img;
+    img.create(3, 1);
+    img.setPixel(0, 0, sf::Color(0, 0, 0));
+    img.setPixel(1, 0, sf::Color(100, 100, 100));
+    img.setPixel(2, 0, sf::Color(200, 200, 200));
+
+    Hopfield::HopfieldPattern pattern;
+    Hopfield::HopfieldPattern resized = pattern.interpolate(img, 2, 1);
+
+    CHECK(resized[0] == -1);
+    CHECK(resized[1] == 1);
+  }
+
+  SUBCASE("Vertical average")
+  {
+    sf::Image img;
+    img.create(1, 3);
+    img.setPixel(0, 0, sf::Color(0, 0, 0));
+    img.setPixel(0, 1, sf::Color(100, 100, 100));
+    img.setPixel(0, 2, sf::Color(200, 200, 200));
+
+    Hopfield::HopfieldPattern pattern;
+    Hopfield::HopfieldPattern resized = pattern.interpolate(img, 1, 2);
+
+    CHECK(resized[0] == -1);
+    CHECK(resized[1] == 1);
+  }
+}
 TEST_CASE("saveToFile method")
 {
   SUBCASE("Empty image")
@@ -702,6 +735,19 @@ TEST_CASE("calculateEnergy method")
 
     
 }
+TEST_CASE("Energy has the expected value")
+{
+  std::vector<std::vector<double>> weights = {{0.0, -0.5}, {-0.5, 0.0}};
+
+  Hopfield::HopfieldPattern stable_pattern(std::vector<int>{1, -1});
+  Hopfield::HopfieldPattern unstable_pattern(std::vector<int>{1, 1});
+
+  double energy_stable = Hopfield::calculateEnergy(stable_pattern, weights);
+  double energy_unstable = Hopfield::calculateEnergy(unstable_pattern, weights);
+
+  CHECK(energy_stable == doctest::Approx(-0.5));
+  CHECK(energy_unstable == doctest::Approx(0.5));
+}
 
 TEST_CASE("patternUpdate method")
 {
@@ -763,4 +809,47 @@ TEST_CASE("patternUpdate method")
 
   CHECK(corrupted_pattern == expected_pattern);
 }
+}
+TEST_CASE("Recall: special situations")
+{
+  SUBCASE("Two stored patterns")
+  {
+    Hopfield::HopfieldPattern p1(std::vector<int>{-1, 1, 1, -1});
+    Hopfield::HopfieldPattern p2(std::vector<int>{1, -1, -1, 1});
+
+    Hopfield::NetworkTrainer trainer(4);
+    trainer.addPattern(p1);
+    trainer.addPattern(p2);
+    std::vector<std::vector<double>> weights = trainer.train();
+
+    Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{1, -1, 1, -1});
+    Hopfield::patternUpdate(corrupted_pattern, weights);
+
+    CHECK(corrupted_pattern == p1);
+  }
+
+  SUBCASE("More than one iteration is needed")
+  {
+    std::vector<std::vector<double>> weights = {
+        {0.0, 1.0, 0.0}, {1.0, 0.0, 2.0}, {0.0, 2.0, 0.0}};
+
+    Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{-1, -1, 1});
+    Hopfield::HopfieldPattern expected_pattern(std::vector<int>{1, 1, 1});
+
+    Hopfield::patternUpdate(corrupted_pattern, weights);
+
+    CHECK(corrupted_pattern == expected_pattern);
+  }
+
+  SUBCASE("A null sum gives +1")
+  {
+    std::vector<std::vector<double>> weights = {{0.0, 0.0}, {0.0, 0.0}};
+
+    Hopfield::HopfieldPattern corrupted_pattern(std::vector<int>{-1, -1});
+    Hopfield::HopfieldPattern expected_pattern(std::vector<int>{1, 1});
+
+    Hopfield::patternUpdate(corrupted_pattern, weights);
+
+    CHECK(corrupted_pattern == expected_pattern);
+  }
 }

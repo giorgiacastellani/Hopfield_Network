@@ -1,6 +1,6 @@
 #include "../include/training.hpp"
 #include <fstream> //lo usiamo in saveWeightsToFile
-#include <iostream>
+
 #include <stdexcept> // serve per la gestione delle due clausole di addPattern
 
 namespace Hopfield {
@@ -44,18 +44,9 @@ bool NetworkTrainer::empty() const
   return patterns_.empty();
 }
 
-// equivarrebbe a ricominciare da capo "l'addestramento"
-void NetworkTrainer::clear()
-{
-  patterns_.clear();
-}
 
-// accesso agli elementi
-const HopfieldPattern& NetworkTrainer::operator[](std::size_t index) const
-{
-  return patterns_[index]; // dati P pattern nel mio vettore di pattern, a quale
-                           // faccio riferimento? index appartiene a [0;P-1]
-}
+
+
 
 // METODI IMPORTANTI E CARATTERISTICI DELLA CLASSE
 
@@ -149,6 +140,9 @@ std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
       file >> weights[i][j];
     }
   }
+  if (file.fail()) {  // almeno una lettura non è riuscita
+  throw std::runtime_error("Error: weights file is incomplete!");
+}
 
   return weights;
 }

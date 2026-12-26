@@ -8,10 +8,12 @@
 #include <string>
 #include <vector>
 #include <cstdlib>
+#include <exception>
 
 int main()
 {
-  // forma le sottocartelle (capire se necessario per vedere se le crea
+  try{
+    // forma le sottocartelle (capire se necessario per vedere se le crea
   // autonomamente o no)
 
   std::filesystem::create_directories("data/text");
@@ -21,8 +23,8 @@ int main()
   std::filesystem::create_directories("data/images/reconstructed");
 
   // Configurazione Parametri
-  unsigned int targetWidth  = 50;
-  unsigned int targetHeight = 50;
+  unsigned int targetWidth  = 75;
+  unsigned int targetHeight = 75;
   std::size_t N             = targetWidth * targetHeight; // numero di neuroni
   std::size_t P             = 4; // numero di immagini da caricare
 
@@ -43,17 +45,17 @@ int main()
         "data/images/raw/img" + std::to_string(i) + ".png";
 
     if (!original_image.loadFromFile(input_filename)) {
-      std::cerr << "Errore: impossibile caricare l'immagine! \n";
+      std::cerr << "Error: unable to load the image! \n";
       return EXIT_FAILURE;
     }
 
     // interpolazione e bilinearizzazione
-    Hopfield::HopfieldPattern pattern;
     Hopfield::HopfieldPattern ready_pattern =
-        pattern.interpolate(original_image, targetWidth, targetHeight);
+    Hopfield::HopfieldPattern::interpolate(original_image, targetWidth,
+                                           targetHeight);
 
     std::cout << "Pattern " << i << " acquired successfully("
-              << ready_pattern.getSize() << " neuroni)\n";
+              << ready_pattern.getSize() << " neurons)\n";
 
     // Salvataggio dell'immagine processata
     std::string output_filename =
@@ -177,7 +179,15 @@ int main()
     Hopfield::showResults(clean_file, corrupted_file, recall_file);
   }
 
-  std::cout << "\n=== ESECUZIONE COMPLETATA CON SUCCESSO ===\n";
+  std::cout << "\n=== EXECUTION COMPLETED SUCCESSFULLY ===\n";
 
   return 0;
+}
+catch (const std::exception& e) {      // <-- aggiungi da qui
+    std::cerr << e.what() << "\n";
+    return EXIT_FAILURE;
+  } catch (...) {
+    std::cerr << "Unknown exception\n";
+    return EXIT_FAILURE;
+  }                                        // <-- fino a qui
 }

@@ -39,7 +39,7 @@ void HopfieldPattern::binarize(const sf::Image& image, float threshold)
 }
 HopfieldPattern HopfieldPattern::interpolate(const sf::Image& originalImage,
                                              unsigned int targetWidth,
-                                             unsigned int targetHeight) const
+                                             unsigned int targetHeight) 
 {
   // Controllo di sicurezza: se l'immagine sorgente o le dimensioni target sono
   // nulle,interrompe
@@ -183,8 +183,8 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
         color = sf::Color::Black;
       } else {
         // gestione del valore non binarizzato (+1 / -1)
-        //return false;
-        color = sf::Color::Red;
+        return false;
+        
       }
 
       image.setPixel(x, y, color);

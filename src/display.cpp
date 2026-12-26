@@ -7,11 +7,11 @@ void showResults(const std::string& path_clean,
                  const std::string& path_corrupted,
                  const std::string& path_reconstructed)
 {
-  sf::Texture tex_clean, tex1, tex2;
+  sf::Texture tex_clean, tex_corrupted, tex_reconstructed;
 
   // Caricamento delle 3 texture da file
-  if (!tex_clean.loadFromFile(path_clean) || !tex1.loadFromFile(path_corrupted)
-      || !tex2.loadFromFile(path_reconstructed)) {
+  if (!tex_clean.loadFromFile(path_clean) || !tex_corrupted.loadFromFile(path_corrupted)
+      || !tex_reconstructed.loadFromFile(path_reconstructed)) {
     std::cerr << "Error loading images for display!\n";
     return;
   }
@@ -24,18 +24,18 @@ void showResults(const std::string& path_clean,
   window.setFramerateLimit(60);
 
   sf::Sprite sprite_clean(tex_clean);
-  sf::Sprite sprite1(tex1);
-  sf::Sprite sprite2(tex2);
+  sf::Sprite sprite_corrupted(tex_corrupted);
+  sf::Sprite sprite_reconstructed(tex_reconstructed);
 
   // Zoom 4x per tutte le immagini
-  sprite_clean.setScale(4.0f, 4.0f);
-  sprite1.setScale(4.0f, 4.0f);
-  sprite2.setScale(4.0f, 4.0f);
+  sprite_clean.setScale(5.0f, 5.0f);
+  sprite_corrupted.setScale(5.0f, 5.0f);
+  sprite_reconstructed.setScale(5.0f, 5.0f);
 
   // Posizionamento orizzontale: 0px (Sinistra), 400px (Centro), 800px (Destra)
   sprite_clean.setPosition(0.0f, 0.0f);
-  sprite1.setPosition(400.0f, 0.0f);
-  sprite2.setPosition(800.0f, 0.0f);
+  sprite_corrupted.setPosition(400.0f, 0.0f);
+  sprite_reconstructed.setPosition(800.0f, 0.0f);
 
   // Loop principale di rendering
   while (window.isOpen()) {
@@ -50,8 +50,8 @@ void showResults(const std::string& path_clean,
 
     window.clear();
     window.draw(sprite_clean);
-    window.draw(sprite1);
-    window.draw(sprite2);
+    window.draw(sprite_corrupted);
+    window.draw(sprite_reconstructed);
     window.display();
   }
 }
@@ -59,7 +59,7 @@ int getValidInput(int min, int max) {
   int choice;
   std::cin >> choice;
   while (std::cin.fail() || choice < min || choice > max) {
-    std::cout << "Input non valido! Digita un valore tra " << min << " e " << max << ": ";
+    std::cout << "Invalid input! Enter a value between " << min << " and " << max << ": ";
     std::cin.clear();
     std::cin.ignore(10000, '\n');
     std::cin >> choice;
