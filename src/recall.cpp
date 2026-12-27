@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include <numeric> //È la libreria che contiene l'algoritmo inner_product.
 
 namespace Hopfield {
 
@@ -23,9 +24,9 @@ double calculateEnergy(const HopfieldPattern& pattern,
   double energy = 0.0;
 
   for (std::size_t i = 0; i < N; ++i) {
-    for (std::size_t j = 0; j < N; ++j) {
-      energy += weights[i][j] * pattern[i] * pattern[j];
-    }
+     energy += pattern[i]
+            * std::inner_product(weights[i].begin(), weights[i].end(),
+                                 pattern.getData().begin(), 0.0);
   }
 
   return -0.5 * energy;
@@ -56,12 +57,8 @@ for (const auto& row : weights) {
     ++iteration;
 
     for (size_t i = 0; i < N; ++i) {
-      double sum = 0.0;
-
-      // Somma pesata: W_ij * s_j
-      for (std::size_t j = 0; j < N; ++j) {
-        sum += weights[i][j] * pattern[j];
-      }
+            double sum = std::inner_product(weights[i].begin(), weights[i].end(),
+                                      pattern.getData().begin(), 0.0);
 
       // Calcolo del nuovo stato
       int new_state = (sum >= 0.0) ? 1 : -1;

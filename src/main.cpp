@@ -23,9 +23,9 @@ int main()
   std::filesystem::create_directories("data/images/reconstructed");
 
   // Configurazione Parametri
-  unsigned int targetWidth  = 75;
-  unsigned int targetHeight = 75;
-  std::size_t N             = targetWidth * targetHeight; // numero di neuroni
+  unsigned int target_width  = 75;
+  unsigned int target_height = 75;
+  std::size_t N             = target_width * target_height; // numero di neuroni
   std::size_t P             = 5; // numero di immagini da caricare
 
   float noise_rate = 0.30f;
@@ -51,8 +51,8 @@ int main()
 
     // interpolazione e bilinearizzazione
     Hopfield::HopfieldPattern ready_pattern =
-    Hopfield::HopfieldPattern::interpolate(original_image, targetWidth,
-                                           targetHeight);
+    Hopfield::HopfieldPattern::interpolate(original_image, target_width,
+                                           target_height);
 
     std::cout << "Pattern " << i << " acquired successfully("
               << ready_pattern.getSize() << " neurons)\n";

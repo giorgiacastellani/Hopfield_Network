@@ -1,5 +1,6 @@
 #include "../include/training.hpp"
-#include <fstream> //lo usiamo in saveWeightsToFile
+#include <algorithm> //È la libreria che contiene any_of
+#include <fstream>   //lo usiamo in saveWeightsToFile
 
 #include <stdexcept> // serve per la gestione delle due clausole di addPattern
 
@@ -18,13 +19,12 @@ void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
 
   // 2. Controllo presenza esclusiva di +1 e -1
   // ciclo for per scorrere tra i pixel di un pattern
-  for (std::size_t i = 0; i < pattern.getSize(); ++i) {
-    if (pattern[i] != 1 && pattern[i] != -1) {
-      throw std::invalid_argument(
-          "Pattern contains values other than +1 and -1!");
-    }
+  const std::vector<int>& data = pattern.getData();
+  if (std::any_of(data.begin(), data.end(),
+                  [](int value) { return value != 1 && value != -1; })) {
+    throw std::invalid_argument(
+        "Pattern contains values other than +1 and -1!");
   }
-
   patterns_.push_back(pattern);
 }
 
@@ -44,10 +44,6 @@ bool NetworkTrainer::empty() const
   return patterns_.empty();
 }
 
-
-
-
-
 // METODI IMPORTANTI E CARATTERISTICI DELLA CLASSE
 
 std::vector<std::vector<double>> NetworkTrainer::train()
@@ -56,8 +52,7 @@ std::vector<std::vector<double>> NetworkTrainer::train()
 {
   // Verifica che ci sia almeno un pattern caricato
   if (patterns_.empty()) {
-    throw std::invalid_argument(
-        "Cannot train: pattern dataset is empty!");
+    throw std::invalid_argument("Cannot train: pattern dataset is empty!");
   }
 
   std::size_t N = pattern_size_;
@@ -67,7 +62,8 @@ std::vector<std::vector<double>> NetworkTrainer::train()
   std::vector<std::vector<double>> weights(N, std::vector<double>(N, 0.0));
 
   // Calcolo della Regola di Hebb con sintassi a due indici [i][j]
-  // Sfruttiamo la simmetria W_ij = W_ji: calcoliamo solo il triangolo superiore (j > i)
+  // Sfruttiamo la simmetria W_ij = W_ji: calcoliamo solo il triangolo superiore
+  // (j > i)
   for (std::size_t i = 0; i < N; ++i) {
     for (std::size_t j = i + 1; j < N; ++j) {
       double sum = 0.0;
@@ -112,12 +108,11 @@ bool NetworkTrainer::saveWeightsToFile(
     }
     file << "\n"; // Vada a capo a fine riga
   }
-  
 
   return true;
 }
-std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
-    const std::filesystem::path& filepath) const
+std::vector<std::vector<double>>
+NetworkTrainer::loadWeightsFromFile(const std::filesystem::path& filepath) const
 {
   std::ifstream file(filepath);
   if (!file.is_open()) {
@@ -127,9 +122,11 @@ std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
   std::size_t N = 0;
   file >> N;
 
-  // Controllo di sicurezza: verifica che N nel file coincida con la dimensione del pattern
+  // Controllo di sicurezza: verifica che N nel file coincida con la dimensione
+  // del pattern
   if (N != pattern_size_) {
-    throw std::runtime_error("Error: N dimension in file does not match network size!");
+    throw std::runtime_error(
+        "Error: N dimension in file does not match network size!");
   }
 
   // Alloca lo spazio NxN senza perdere tempo a riempirlo prima di zeri
@@ -140,9 +137,9 @@ std::vector<std::vector<double>> NetworkTrainer::loadWeightsFromFile(
       file >> weights[i][j];
     }
   }
-  if (file.fail()) {  // almeno una lettura non è riuscita
-  throw std::runtime_error("Error: weights file is incomplete!");
-}
+  if (file.fail()) { // almeno una lettura non è riuscita
+    throw std::runtime_error("Error: weights file is incomplete!");
+  }
 
   return weights;
 }

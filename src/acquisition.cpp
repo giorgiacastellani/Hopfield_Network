@@ -33,36 +33,36 @@ void HopfieldPattern::binarize(const sf::Image& image, float threshold)
     }
   }
 }
-HopfieldPattern HopfieldPattern::interpolate(const sf::Image& originalImage,
-                                             unsigned int targetWidth,
-                                             unsigned int targetHeight) 
+HopfieldPattern HopfieldPattern::interpolate(const sf::Image& original_image,
+                                             unsigned int target_width,
+                                             unsigned int target_height) 
 {
   // Controllo di sicurezza: se l'immagine sorgente o le dimensioni target sono
   // nulle,interrompe
 
-  if (originalImage.getSize().x == 0 || originalImage.getSize().y == 0
-      || targetWidth == 0 || targetHeight == 0) {
+  if (original_image.getSize().x == 0 || original_image.getSize().y == 0
+      || target_width == 0 || target_height == 0) {
     return HopfieldPattern(0, 0, {});
   }
 
   // Memorizza la larghezza e l'altezza dell'immagine originale SFML tipo
   // unsigned int
-  unsigned int og_width  = originalImage.getSize().x;
-  unsigned int og_height = originalImage.getSize().y;
+  unsigned int og_width  = original_image.getSize().x;
+  unsigned int og_height = original_image.getSize().y;
 
   // Fattori di scala (rapporto tra dimensioni vecchie e nuove) tipo float per
   // avere maggiore precisione
-  float scale_x = static_cast<float>(og_width) / static_cast<float>(targetWidth);
-float scale_y = static_cast<float>(og_height) / static_cast<float>(targetHeight);
+  float scale_x = static_cast<float>(og_width) / static_cast<float>(target_width);
+float scale_y = static_cast<float>(og_height) / static_cast<float>(target_height);
 
   // Crea una tela grafica temporanea SFML ridimensionata
   sf::Image resized_image;
-  resized_image.create(targetWidth, targetHeight);
+  resized_image.create(target_width, target_height);
 
-  // Scorre ogni pixel della nuova griglia ridimensionata (targetWidth x
-  // targetHeight)
-  for (unsigned int y = 0; y < targetHeight; ++y) {
-    for (unsigned int x = 0; x < targetWidth; ++x) {
+  // Scorre ogni pixel della nuova griglia ridimensionata (target_width x
+  // target_height)
+  for (unsigned int y = 0; y < target_height; ++y) {
+    for (unsigned int x = 0; x < target_width; ++x) {
       // MAPPA LA COORDINATA: calcola dove cade il pixel (x, y) nell'immagine
       // originale
       float og_x = static_cast<float>(x)
@@ -88,10 +88,10 @@ unsigned int y2 = (y1 + 1 < og_height) ? y1 + 1 : y1;
       float dy = og_y - static_cast<float>(y1);
 
       // Estrae i colori dei 4 pixel vicini dall'immagine originale
-      sf::Color c11 = originalImage.getPixel(x1, y1);
-      sf::Color c21 = originalImage.getPixel(x2, y1);
-      sf::Color c12 = originalImage.getPixel(x1, y2);
-      sf::Color c22 = originalImage.getPixel(x2, y2);
+      sf::Color c11 = original_image.getPixel(x1, y1);
+      sf::Color c21 = original_image.getPixel(x2, y1);
+      sf::Color c12 = original_image.getPixel(x1, y2);
+      sf::Color c22 = original_image.getPixel(x2, y2);
 
       // funzione interna per fare la media pesata di un singolo canale di
       // colore (R, G o B)
@@ -182,7 +182,7 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
 // -- METODI DI CORRUZIONE (RECALL) --
 // corruzione tramite rumore casuale
 
- HopfieldPattern HopfieldPattern::corruptNoise(float noiseRate)
+ HopfieldPattern HopfieldPattern::corruptNoise(float noise_rate)
     const // parametro che rappresenta la porzione di //pixel da invertire
 {
   // Creiamo una copia del pattern corrente
@@ -192,23 +192,23 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
 
   // Calcoliamo quanti pixel invertire
   // 2. Controlli di sicurezza separati ed espliciti
-  if (data_.empty() || noiseRate <= 0.0f) {
+  if (data_.empty() || noise_rate <= 0.0f) {
   return corrupted;
 }
 
-  if (noiseRate > 1.0f) {
-    noiseRate = 1.0f; // Fissiamo il limite massimo al 100%
+  if (noise_rate > 1.0f) {
+    noise_rate = 1.0f; // Fissiamo il limite massimo al 100%
   }
 
   // calcolo del numero di pixel da invertire
   std::size_t total_pixels = corrupted.getSize();
-  // float pixel_da_invertire_decimale = total_pixels * noiseRate;
+  // float pixel_da_invertire_decimale = total_pixels * noise_rate;
   // std::size_t num_flips =
   // static_cast<std::size_t>(pixel_da_invertire_decimale);  //numero di pixel
   // da invertire
   std::size_t num_flips = static_cast<std::size_t>(
       static_cast<float>(total_pixels)
-      * noiseRate); // calcolo il numero di pixel da //invertire e faccio una
+      * noise_rate); // calcolo il numero di pixel da //invertire e faccio una
                     // conversione esplicita perchè nel processo ho usato anche
                     // dei float ma voglio che siano di //tipo size_t
 // Motore casuale e distribuzione uniforme (secondo la libreria <random> del corso)
@@ -231,26 +231,26 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
 // posizione 412 della copia e ne inverte il valore ($+1 // \to -1$).
 
 // corruzione tramite taglio sistematico
-HopfieldPattern HopfieldPattern::corruptSystematic(float cutRatio) const
+HopfieldPattern HopfieldPattern::corruptSystematic(float cut_ratio) const
 {
   // 1. Creiamo la copia del pattern originale
   HopfieldPattern corrupted = *this;
 
-  // 2. Controlli di sicurezza: se il vettore è vuoto o cutRatio è <= 0, non
+  // 2. Controlli di sicurezza: se il vettore è vuoto o cut_ratio è <= 0, non
   // facciamo nulla
-  if (data_.empty() || cutRatio <= 0.0f) {
+  if (data_.empty() || cut_ratio <= 0.0f) {
     return corrupted;
   }
 
-  // Se cutRatio supera 1.0 (100%), lo blocchiamo a 1.0
-  if (cutRatio > 1.0f) {
-    cutRatio = 1.0f;
+  // Se cut_ratio supera 1.0 (100%), lo blocchiamo a 1.0
+  if (cut_ratio > 1.0f) {
+    cut_ratio = 1.0f;
   }
 
   // 3. Calcolo di quanti pixel tagliare e da dove iniziare
   std::size_t total_pixels = corrupted.getSize();
   std::size_t pixels_to_cut =
-      static_cast<std::size_t>(static_cast<float>(total_pixels) * cutRatio);
+      static_cast<std::size_t>(static_cast<float>(total_pixels) * cut_ratio);
   std::size_t start_index = total_pixels - pixels_to_cut;
 
   // 4. Inversione sistematica di tutti i pixel da start_index fino alla fine

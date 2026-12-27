@@ -1,6 +1,7 @@
 #include "../include/display.hpp"
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <stdexcept>
 
 namespace Hopfield {
 void showResults(const std::string& path_clean,
@@ -55,14 +56,14 @@ void showResults(const std::string& path_clean,
     window.display();
   }
 }
-int getValidInput(int min, int max) {
-  int choice;
+int getValidInput(int min, int max)
+{
+  int choice{0};
   std::cin >> choice;
-  while (std::cin.fail() || choice < min || choice > max) {
-    std::cout << "Invalid input! Enter a value between " << min << " and " << max << ": ";
-    std::cin.clear();
-    std::cin.ignore(10000, '\n');
-    std::cin >> choice;
+  if (std::cin.fail() || choice < min || choice > max) {
+    throw std::runtime_error("Invalid input: the value must be between "
+                             + std::to_string(min) + " and "
+                             + std::to_string(max));
   }
   return choice;
 }

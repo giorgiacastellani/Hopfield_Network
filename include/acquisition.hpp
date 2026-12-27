@@ -40,9 +40,9 @@ class HopfieldPattern
 
   // -- METODI DELLA CLASSE --
 
-  static HopfieldPattern interpolate(const sf::Image& originalImage,
-                              unsigned int targetWidth,
-                              unsigned int targetHeight);
+  static HopfieldPattern interpolate(const sf::Image& original_image,
+                              unsigned int target_width,
+                              unsigned int target_height);
 
   // per ciascun pixel - corrispondente a una componente di data_ - vogliamo
   // estrarre R G B e calcolare g in maniera da confrontarlo con il valore
@@ -64,6 +64,10 @@ class HopfieldPattern
   {
     return data_.size();
   }
+  const std::vector<int>& getData() const
+  {
+    return data_;
+  } //Perché: inner_product ha bisogno di begin(), ma il vettore data_ è privato e da recall.cpp non si vede. Questa funzione lo fa leggere. Con & non lo copia, e con il primo const da fuori si può leggere ma non modificare.
   // Accesso in sola lettura
   int operator[](std::size_t index) const
   {
@@ -82,11 +86,11 @@ class HopfieldPattern
     return data_[index];
   }
   // Inverte una percentuale casuale di pixel
-  HopfieldPattern corruptNoise(float noiseRate) const;
+  HopfieldPattern corruptNoise(float noise_rate) const;
 
   // Inverte una porzione sistematica finale dell'immagine (default 0.5f = 50%,
   // cioè la metà)
-  HopfieldPattern corruptSystematic(float cutRatio = 0.5f) const;
+  HopfieldPattern corruptSystematic(float cut_ratio = 0.5f) const;
 };
 
 } // namespace Hopfield
