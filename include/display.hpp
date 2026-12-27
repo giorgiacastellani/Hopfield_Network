@@ -5,14 +5,12 @@
 
 
 namespace Hopfield {
-// Funzione per visualizzare la finestra SFML
 void showResults(const std::string& path_clean,
                  const std::string& path_corrupted,
                  const std::string& path_reconstructed);
 
 
-// Gestisce la lettura e la validazione dell'input da terminale
 int getValidInput(int min, int max);
-}
+} //namespace Hopfield
 
-#endif 
+#endif //DISPLAY_HPP

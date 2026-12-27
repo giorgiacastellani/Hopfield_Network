@@ -15,4 +15,4 @@ void patternUpdate(HopfieldPattern& pattern,
 
 } // namespace Hopfield
 
-#endif 
+#endif //RECALL_HPP

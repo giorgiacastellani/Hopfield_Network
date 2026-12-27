@@ -1,24 +1,17 @@
 #include "../include/training.hpp"
-#include <algorithm> //È la libreria che contiene any_of
-#include <fstream>   //lo usiamo in saveWeightsToFile
-
-#include <stdexcept> // serve per la gestione delle due clausole di addPattern
+#include <algorithm> 
+#include <fstream>   
+#include <stdexcept> 
 
 namespace Hopfield {
 
-// METODI NECESSARI ALLA GESTIONE DI BASE DELLA CLASSE E PROPEDEUTICI A
-// train E saveWeightsToFile:
 
-//  modificatore
 void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
 {
-  // 1. Controllo dimensione N
   if (pattern.getSize() != pattern_size_) {
     throw std::invalid_argument("Invalid pattern size!");
   }
 
-  // 2. Controllo presenza esclusiva di +1 e -1
-  // ciclo for per scorrere tra i pixel di un pattern
   const std::vector<int>& data = pattern.getData();
   if (std::any_of(data.begin(), data.end(),
                   [](int value) { return value != 1 && value != -1; })) {
@@ -28,7 +21,6 @@ void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
   patterns_.push_back(pattern);
 }
 
-// gestione di dimensioni e dello stato
 std::size_t NetworkTrainer::getPatternCount() const
 {
   return patterns_.size();
@@ -44,13 +36,10 @@ bool NetworkTrainer::empty() const
   return patterns_.empty();
 }
 
-// METODI IMPORTANTI E CARATTERISTICI DELLA CLASSE
 
 std::vector<std::vector<double>> NetworkTrainer::train()
-    const // è vuota in argomento perché tutto ciò che serve è già
-          // contenuto nella classe NetworkTrainer su cui chiamiamo train
+    const 
 {
-  // Verifica che ci sia almeno un pattern caricato
   if (patterns_.empty()) {
     throw std::invalid_argument("Cannot train: pattern dataset is empty!");
   }
@@ -58,24 +47,18 @@ std::vector<std::vector<double>> NetworkTrainer::train()
   std::size_t N = pattern_size_;
   std::size_t P = patterns_.size();
 
-  // Inizializza una matrice 2D di dimensione N x N riempita di zeri
   std::vector<std::vector<double>> weights(N, std::vector<double>(N, 0.0));
 
-  // Calcolo della Regola di Hebb con sintassi a due indici [i][j]
-  // Sfruttiamo la simmetria W_ij = W_ji: calcoliamo solo il triangolo superiore
-  // (j > i)
   for (std::size_t i = 0; i < N; ++i) {
     for (std::size_t j = i + 1; j < N; ++j) {
       double sum = 0.0;
 
-      // Somma del prodotto dei neuroni su tutti i P pattern
       for (std::size_t mu = 0; mu < P; ++mu) {
         sum += patterns_[mu][i] * patterns_[mu][j];
       }
 
       double weight_val = sum / static_cast<double>(N);
 
-      // Assegnazione simmetrica (dimezza i tempi di calcolo)
       weights[i][j] = weight_val;
       weights[j][i] = weight_val;
     }
@@ -87,26 +70,21 @@ bool NetworkTrainer::saveWeightsToFile(
     const std::filesystem::path& filepath,
     const std::vector<std::vector<double>>& weights) const
 {
-  // Apre il file di output
   std::ofstream file(filepath);
 
-  // Controlla che il file si sia aperto correttamente
   if (!file.is_open()) {
     return false;
   }
 
-  std::size_t N = weights.size(); // weights è un vettore di vettori e
-                                  // quindi posso usare il metodo di <vector>
+  std::size_t N = weights.size(); 
 
-  // Scrive N nella prima riga (dimensione della matrice N x N)
   file << N << "\n";
 
-  // Ciclo semplice riga per riga
   for (std::size_t i = 0; i < N; ++i) {
     for (std::size_t j = 0; j < N; ++j) {
       file << weights[i][j] << " ";
     }
-    file << "\n"; // Vada a capo a fine riga
+    file << "\n"; 
   }
 
   return true;
@@ -122,14 +100,11 @@ NetworkTrainer::loadWeightsFromFile(const std::filesystem::path& filepath) const
   std::size_t N = 0;
   file >> N;
 
-  // Controllo di sicurezza: verifica che N nel file coincida con la dimensione
-  // del pattern
   if (N != pattern_size_) {
     throw std::runtime_error(
         "Error: N dimension in file does not match network size!");
   }
 
-  // Alloca lo spazio NxN senza perdere tempo a riempirlo prima di zeri
   std::vector<std::vector<double>> weights(N, std::vector<double>(N));
 
   for (std::size_t i = 0; i < N; ++i) {
@@ -137,7 +112,7 @@ NetworkTrainer::loadWeightsFromFile(const std::filesystem::path& filepath) const
       file >> weights[i][j];
     }
   }
-  if (file.fail()) { // almeno una lettura non è riuscita
+  if (file.fail()) { 
     throw std::runtime_error("Error: weights file is incomplete!");
   }
 
