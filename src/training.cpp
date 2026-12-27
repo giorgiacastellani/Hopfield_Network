@@ -13,7 +13,7 @@ void NetworkTrainer::addPattern(const HopfieldPattern& pattern)
 {
   // 1. Controllo dimensione N
   if (pattern.getSize() != pattern_size_) {
-    throw std::invalid_argument("Ivalid pattern size!");
+    throw std::invalid_argument("Invalid pattern size!");
   }
 
   // 2. Controllo presenza esclusiva di +1 e -1

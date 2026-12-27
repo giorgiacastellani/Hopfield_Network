@@ -29,11 +29,7 @@ void HopfieldPattern::binarize(const sf::Image& image, float threshold)
       std::size_t index = static_cast<std::size_t>(y) * width_ + x;
 
       // ciclo
-      if (g >= threshold) {
-        data_[index] = 1; // Pixel chiaro o sopra la soglia
-      } else {
-        data_[index] = -1; // Pixel scuro o sotto la soglia
-      }
+     data_[index] = (g >= threshold) ? 1 : -1; 
     }
   }
 }
@@ -82,19 +78,8 @@ float scale_y = static_cast<float>(og_height) / static_cast<float>(targetHeight)
       // Calcola la coordinata adiacente (evitando di uscire dai bordi
       // dell'immagine).Per l'interpolazione bilineare mi servono (x1,y1)
       // (x2,y1) (x1,y2) (x2,y2) attorno al generico pixel (x,y)
-      unsigned int x2;
-      if (x1 + 1 < og_width) {
-        x2 = x1 + 1;
-      } else {
-        x2 = x1;
-      }
-
-      unsigned int y2;
-      if (y1 + 1 < og_height) {
-        y2 = y1 + 1;
-      } else {
-        y2 = y1;
-      }
+      unsigned int x2 = (x1 + 1 < og_width) ? x1 + 1 : x1;
+unsigned int y2 = (y1 + 1 < og_height) ? y1 + 1 : y1;
 
       // Distanze frazionarie (la parte decimale delle coordinate). Infatti x1 è
       // stato ottenuto da og_x troncando la parte decimale, la conversione
@@ -207,13 +192,9 @@ bool HopfieldPattern::saveToFile(const std::filesystem::path& filepath) const
 
   // Calcoliamo quanti pixel invertire
   // 2. Controlli di sicurezza separati ed espliciti
-  if (data_.empty()) {
-    return corrupted;
-  }
-
-  if (noiseRate <= 0.0f) {
-    return corrupted;
-  }
+  if (data_.empty() || noiseRate <= 0.0f) {
+  return corrupted;
+}
 
   if (noiseRate > 1.0f) {
     noiseRate = 1.0f; // Fissiamo il limite massimo al 100%
